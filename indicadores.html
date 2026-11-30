@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicadores de mercado | Ternus Investimentos</title>
+<meta name="description" content="Dólar, euro, libra e as principais bolsas do mundo, com notícias de mercado de veículos de imprensa reconhecidos. Ternus Investimentos.">
+<meta name="theme-color" content="#121915">
+<link rel="canonical" href="https://www.ternusinvestimentos.com.br/indicadores.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ternus Investimentos">
+<meta property="og:title" content="Indicadores de mercado | Ternus Investimentos">
+<meta property="og:description" content="Dólar, euro, libra, bolsas e notícias de mercado ao vivo.">
+<meta property="og:image" content="https://www.ternusinvestimentos.com.br/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="cg-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: sóbrio e preciso, um painel de sala de reunião de alto padrão
+   IDEA: o quadro de cotações de uma mesa de operações, em versão silenciosa e dourada
+   PICTURE: os próprios números grandes com o desenho do dia de cada mercado
+   COLOUR and TYPE: noite #121915, ouro #d2bb8f, alta #9fcfa8, baixa #e3a294; Cormorant Garamond + Inter
+   LAYOUT: barra de topo; moedas em destaque; bolsas em grade; notícias na lateral; faixa de cotações correndo embaixo */
+@font-face{font-family:"Cormorant";src:url(cg-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(cg-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--night:#121915;--night2:#18211c;--card:#161e1a;--paper:#f3efe6;--mist:#b9b4a6;--muted:#8d8b80;--gold:#d2bb8f;--gold2:#e7d6b2;--up:#9fcfa8;--down:#e3a294;--line:#f3efe61f;
+ --serif:"Cormorant",Georgia,"Noto Serif CJK SC","Songti SC",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--g:max(1rem,3vw);color-scheme:dark}
+@media (min-width:1441px){html{font-size:calc(100vw / 90)}}
+*{box-sizing:border-box;min-width:0}
+*,*::before,*::after{font-feature-settings:"lnum" 1,"tnum" 1!important}
+body{margin:0;background:var(--night);color:var(--paper);font:400 1rem/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap;padding:.9rem var(--g);background:#121915eb;border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.brand{display:inline-flex;align-items:center;gap:.7rem;white-space:nowrap}
+.brand svg{width:2.1rem;height:2.1rem}
+.brand b{display:block;font:400 1.25rem/1 var(--serif);letter-spacing:.2em}
+.brand small{display:block;margin-top:.28rem;font:600 .48rem/1 var(--sans);letter-spacing:.32em;color:var(--mist)}
+.top h1{font:300 clamp(1.3rem,2vw,1.9rem)/1.1 var(--serif);padding-left:1.4rem;border-left:1px solid var(--line)}
+.status{display:flex;align-items:center;gap:.9rem;margin-left:auto;font-size:.78rem;color:var(--mist);white-space:nowrap}
+.clock{font:300 1.6rem/1 var(--serif);color:var(--paper);letter-spacing:.02em}
+.live{display:inline-flex;align-items:center;gap:.45rem}
+.live i{width:.5rem;height:.5rem;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 #9fcfa880}
+.live.off i{background:var(--down)}
+@media (prefers-reduced-motion:no-preference){.live:not(.off) i{animation:ping 2s infinite}}
+@keyframes ping{0%{box-shadow:0 0 0 0 #9fcfa899}70%{box-shadow:0 0 0 .55rem #9fcfa800}100%{box-shadow:0 0 0 0 #9fcfa800}}
+.tools{display:flex;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;min-height:2.5rem;padding:0 .85rem;border:1px solid #f3efe633;background:transparent;font-size:.76rem;letter-spacing:.03em;white-space:nowrap;transition:border-color .3s,color .3s,background-color .3s}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+.chip.gold{border-color:var(--gold);color:var(--gold)}
+.chip.gold:hover{background:var(--gold);color:var(--night)}
+.chip svg{width:.95rem;height:.95rem}
+select.chip{appearance:none;padding-right:.85rem;background:transparent}
+select.chip option{background:var(--night2);color:var(--paper)}
+@media (max-width:760px){.top h1{display:none}.status{order:3;width:100%;margin:0;justify-content:space-between}.tools{margin-left:auto}.fs-btn span{display:none}}
+
+.board{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:1.4rem;padding:1.4rem var(--g) 1rem}
+.label{display:flex;align-items:center;gap:.7rem;margin:0 0 .8rem;font:600 .68rem/1.2 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.label::before{content:"";width:1.8rem;height:1px;background:currentColor}
+.label span{margin-left:auto;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:1.4rem}
+.idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{position:relative;background:var(--card);padding:1.1rem 1.2rem 1rem;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;gap:.15rem .8rem;overflow:hidden;transition:background-color 1.2s ease}
+.card.flash-up{background:#1f2c23}.card.flash-down{background:#2c201d}
+.card.cta{display:flex;flex-direction:column;justify-content:center;gap:.8rem;background:#1b2520;transition:background-color .4s}
+.card.cta:hover{background:#223029}
+.card.cta svg{width:2.4rem;height:2.4rem}
+.card.cta span{font:400 1.15rem/1.3 var(--serif);color:var(--paper)}
+.card.cta b{font-size:.78rem;letter-spacing:.06em;color:var(--gold)}
+.card .nm{font-size:.86rem;font-weight:600;letter-spacing:.02em}
+.card .sub{grid-column:1/-1;font-size:.72rem;color:var(--muted);display:flex;gap:.5rem;align-items:center}
+.card .sub b{font-weight:500;padding:.05rem .4rem;border:1px solid #f3efe62a;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}
+.card .sub b.open{color:var(--up);border-color:#9fcfa855}
+.card .px{grid-column:1/-1;font:300 clamp(1.9rem,2.6vw,2.8rem)/1.05 var(--serif);margin-top:.45rem;white-space:nowrap}
+.fx .card .px{font-size:clamp(2.4rem,3.6vw,3.8rem)}
+.card .ch{align-self:start;font-size:.82rem;font-weight:600;white-space:nowrap}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mist)}
+.card svg.sp{grid-column:1/-1;width:100%;height:2.6rem;margin-top:.5rem;overflow:visible}
+.fx .card svg.sp{height:3.6rem}
+.sp path.l{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.sp path.a{opacity:.14}
+.sp line{stroke:#f3efe638;stroke-dasharray:2 3;vector-effect:non-scaling-stroke}
+.card.skel .px,.card.skel .ch{color:transparent;background:linear-gradient(90deg,#f3efe60d,#f3efe61f,#f3efe60d);background-size:200% 100%;animation:sk 1.4s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+.news{display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;gap:.3rem;margin-bottom:.6rem}
+.tabs button{border:1px solid #f3efe633;background:transparent;padding:.45rem .8rem;font-size:.74rem;min-height:2.3rem}
+.tabs button[aria-pressed="true"]{border-color:var(--gold);color:var(--night);background:var(--gold)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);overflow:auto;scrollbar-width:thin;scrollbar-color:#f3efe633 transparent}
+.list li{border-bottom:1px solid var(--line);transition:background-color .6s}
+.list a{display:block;padding:.85rem .4rem .85rem .2rem}
+.list a:hover h3{color:var(--gold2)}
+.list .meta{display:flex;gap:.6rem;font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.list .meta b{color:var(--gold);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.list h3{font:400 1.12rem/1.3 var(--serif);transition:color .3s}
+.list li.hl{background:#d2bb8f14}
+.list li.hl h3{color:var(--gold2)}
+.empty{padding:1.2rem .2rem;color:var(--muted);font-size:.86rem}
+
+.tape{position:relative;overflow:hidden;border-block:1px solid var(--line);background:#0e1411;padding:.7rem 0;margin-top:.4rem}
+.tape-track{display:flex;width:max-content;will-change:transform}
+.tape span{display:inline-flex;gap:.55rem;align-items:baseline;padding:0 1.6rem;white-space:nowrap;font-size:.86rem;border-right:1px solid var(--line)}
+.tape span b{font-weight:600;color:var(--gold)}
+.foot{padding:1rem var(--g) 1.6rem;font-size:.72rem;line-height:1.6;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;justify-content:space-between}
+.foot p{max-width:62rem}
+
+/* layout de tela inteira: tudo cabe numa tela (computador, TV) */
+@media (min-width:1101px) and (min-height:640px){
+ body{height:100svh;display:flex;flex-direction:column;overflow:hidden}
+ .board{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ .news{overflow:hidden}
+ .fx,.idx{min-height:0}
+ .card{grid-template-rows:auto auto auto minmax(1.6rem,1fr)}
+ .card svg.sp,.fx .card svg.sp{height:100%;min-height:1.6rem}
+ .markets{display:flex;flex-direction:column;min-height:0}
+ .fx{flex:1.15}.idx{flex:2}
+ .news{min-height:0}
+ .list{flex:1}
+}
+.tv .foot{display:none}
+.idx .card:last-child{grid-column:span 1}
+@media (max-width:1100px){.board{grid-template-columns:minmax(0,1fr)}.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.list{max-height:none}}
+@media (max-width:560px){.fx{grid-template-columns:minmax(0,1fr)}.idx{grid-template-columns:minmax(0,1fr)}.card .px{font-size:2.2rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="/" id="home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="9" width="46" height="46" fill="none" stroke="#d2bb8f"/><path d="M19 20h26v6h-2l-1-4h-7v20l4 1v2H25v-2l4-1V22h-7l-1 4h-2z" fill="#d2bb8f"/></svg><span><b>TERNUS</b><small>INVESTIMENTOS</small></span></a>
+ <h1 data-t="title">Indicadores de mercado</h1>
+ <div class="status"><span class="live" id="live"><i></i><span data-t="live">Ao vivo</span></span><span id="upd"></span><time class="clock" id="clock" aria-label="Horário de Brasília"></time></div>
+ <div class="tools">
+  <select class="chip" id="lang" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="it">IT</option><option value="de">DE</option><option value="zh">中文</option></select>
+  <button type="button" class="chip gold fs-btn" id="fs"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" stroke="currentColor" stroke-width="1.25"/></svg><span data-t="fs0">Tela cheia</span></button>
+  <a class="chip" id="back" href="/"><span data-t="back">Voltar ao site</span></a>
+ </div>
+</header>
+
+<main class="board">
+ <section class="markets" aria-labelledby="l-fx">
+  <h2 class="label" id="l-fx"><span class="sr">.</span><em data-t="fx" style="font-style:normal">Moedas em reais</em></h2>
+  <div class="fx" id="fx"></div>
+  <h2 class="label" id="l-idx"><em data-t="idx" style="font-style:normal">Principais bolsas</em><span data-t="pts">em pontos</span></h2>
+  <div class="idx" id="idx"></div>
+ </section>
+ <section class="news" aria-labelledby="l-news">
+  <h2 class="label" id="l-news"><em data-t="news" style="font-style:normal">Notícias do mercado</em></h2>
+  <div class="tabs" role="group" aria-label="Filtro de notícias">
+   <button type="button" data-f="all" aria-pressed="true" data-t="all">Todas</button>
+   <button type="button" data-f="brasil" aria-pressed="false" data-t="br">Brasil</button>
+   <button type="button" data-f="world" aria-pressed="false" data-t="world">Mundo</button>
+  </div>
+  <ul class="list" id="list" aria-live="polite"></ul>
+ </section>
+</main>
+<div class="tape" aria-hidden="true"><div class="tape-track" id="tape"></div></div>
+<footer class="foot"><p id="src"></p><p data-t="disc">Informação de mercado, não é recomendação de investimento.</p></footer>
+
+<script>
+{
+const I = {
+ pt:{cta:"Imóveis e negócios conduzidos com discrição",title:'Indicadores de mercado',live:'Ao vivo',off:'Reconectando',upd:'Atualizado às',fs0:'Tela cheia',fs1:'Sair da tela cheia',back:'Voltar ao site',fx:'Moedas em reais',idx:'Principais bolsas',pts:'em pontos',news:'Notícias do mercado',all:'Todas',br:'Brasil',world:'Mundo',open:'Aberta',closed:'Fechada',usd:'Dólar',eur:'Euro',gbp:'Libra',noNews:'As notícias não carregaram agora. A página tenta de novo em instantes.',noData:'Cotações indisponíveis no momento. Tentando de novo.',src:'Cotações: Yahoo Finance, com atraso de até 15 minutos conforme a bolsa. Notícias: títulos e links originais de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, só de economia e mercados.',disc:'Informação de mercado, não é recomendação de investimento.',city:{sp:'São Paulo',ny:'Nova York',ldn:'Londres',fra:'Frankfurt',tky:'Tóquio'},clock:'Horário de Brasília',locale:'pt-BR'},
+ en:{cta:"Discreet real estate and business dealings",title:'Market indicators',live:'Live',off:'Reconnecting',upd:'Updated at',fs0:'Full screen',fs1:'Exit full screen',back:'Back to site',fx:'Currencies in reais',idx:'Major stock indices',pts:'in points',news:'Market news',all:'All',br:'Brazil',world:'World',open:'Open',closed:'Closed',usd:'US dollar',eur:'Euro',gbp:'Pound',noNews:'News could not load right now. The page will try again shortly.',noData:'Quotes unavailable right now. Retrying.',src:'Quotes: Yahoo Finance, delayed up to 15 minutes depending on the exchange. News: original headlines and links from BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 and InfoMoney, economy and markets only.',disc:'Market information, not investment advice.',city:{sp:'São Paulo',ny:'New York',ldn:'London',fra:'Frankfurt',tky:'Tokyo'},clock:'Brasília time',locale:'en-GB'},
+ es:{cta:"Inmuebles y negocios con discreción",title:'Indicadores de mercado',live:'En vivo',off:'Reconectando',upd:'Actualizado a las',fs0:'Pantalla completa',fs1:'Salir de pantalla completa',back:'Volver al sitio',fx:'Monedas en reales',idx:'Principales bolsas',pts:'en puntos',news:'Noticias del mercado',all:'Todas',br:'Brasil',world:'Mundo',open:'Abierta',closed:'Cerrada',usd:'Dólar',eur:'Euro',gbp:'Libra',noNews:'Las noticias no cargaron ahora. La página lo intentará de nuevo.',noData:'Cotizaciones no disponibles. Reintentando.',src:'Cotizaciones: Yahoo Finance, con retraso de hasta 15 minutos según la bolsa. Noticias: titulares y enlaces originales de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, solo economía y mercados.',disc:'Información de mercado, no es una recomendación de inversión.',city:{sp:'São Paulo',ny:'Nueva York',ldn:'Londres',fra:'Fráncfort',tky:'Tokio'},clock:'Hora de Brasilia',locale:'es-ES'},
+ fr:{cta:"Immobilier et affaires en toute discrétion",title:'Indicateurs de marché',live:'En direct',off:'Reconnexion',upd:'Mis à jour à',fs0:'Plein écran',fs1:'Quitter le plein écran',back:'Retour au site',fx:'Devises en réaux',idx:'Principales bourses',pts:'en points',news:'Actualités des marchés',all:'Toutes',br:'Brésil',world:'Monde',open:'Ouverte',closed:'Fermée',usd:'Dollar',eur:'Euro',gbp:'Livre',noNews:'Les actualités ne se chargent pas pour le moment. Nouvel essai sous peu.',noData:'Cotations indisponibles. Nouvel essai.',src:'Cotations : Yahoo Finance, avec un délai pouvant aller jusqu’à 15 minutes selon la bourse. Actualités : titres et liens originaux de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 et InfoMoney, économie et marchés uniquement.',disc:'Information de marché, pas un conseil en investissement.',city:{sp:'São Paulo',ny:'New York',ldn:'Londres',fra:'Francfort',tky:'Tokyo'},clock:'Heure de Brasília',locale:'fr-FR'},
+ it:{cta:"Immobili e affari con discrezione",title:'Indicatori di mercato',live:'In diretta',off:'Riconnessione',upd:'Aggiornato alle',fs0:'Schermo intero',fs1:'Esci da schermo intero',back:'Torna al sito',fx:'Valute in reais',idx:'Principali borse',pts:'in punti',news:'Notizie di mercato',all:'Tutte',br:'Brasile',world:'Mondo',open:'Aperta',closed:'Chiusa',usd:'Dollaro',eur:'Euro',gbp:'Sterlina',noNews:'Le notizie non si caricano ora. La pagina riproverà a breve.',noData:'Quotazioni non disponibili. Nuovo tentativo.',src:'Quotazioni: Yahoo Finance, con ritardo fino a 15 minuti secondo la borsa. Notizie: titoli e link originali di BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, solo economia e mercati.',disc:'Informazione di mercato, non è una raccomandazione di investimento.',city:{sp:'San Paolo',ny:'New York',ldn:'Londra',fra:'Francoforte',tky:'Tokyo'},clock:'Ora di Brasília',locale:'it-IT'},
+ de:{cta:"Diskrete Immobilien- und Unternehmensgeschäfte",title:'Marktdaten',live:'Live',off:'Neue Verbindung',upd:'Aktualisiert um',fs0:'Vollbild',fs1:'Vollbild beenden',back:'Zur Website',fx:'Währungen in Real',idx:'Wichtige Börsenindizes',pts:'in Punkten',news:'Marktnachrichten',all:'Alle',br:'Brasilien',world:'Welt',open:'Geöffnet',closed:'Geschlossen',usd:'US-Dollar',eur:'Euro',gbp:'Pfund',noNews:'Nachrichten konnten gerade nicht geladen werden. Neuer Versuch in Kürze.',noData:'Kurse derzeit nicht verfügbar. Neuer Versuch.',src:'Kurse: Yahoo Finance, je nach Börse bis zu 15 Minuten verzögert. Nachrichten: Originaltitel und Links von BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 und InfoMoney, nur Wirtschaft und Märkte.',disc:'Marktinformation, keine Anlageberatung.',city:{sp:'São Paulo',ny:'New York',ldn:'London',fra:'Frankfurt',tky:'Tokio'},clock:'Uhrzeit Brasília',locale:'de-DE'},
+ zh:{cta:"以审慎方式推进房地产与企业交易",title:'市场指标',live:'实时',off:'重新连接中',upd:'更新于',fs0:'全屏',fs1:'退出全屏',back:'返回网站',fx:'货币兑雷亚尔',idx:'主要股指',pts:'点',news:'市场新闻',all:'全部',br:'巴西',world:'全球',open:'交易中',closed:'已收盘',usd:'美元',eur:'欧元',gbp:'英镑',noNews:'新闻暂时无法加载，稍后将自动重试。',noData:'行情暂不可用，正在重试。',src:'行情：Yahoo Finance，视交易所延迟最多15分钟。新闻：BBC、《纽约时报》、《卫报》、CNBC、MarketWatch、Agência Brasil、g1 和 InfoMoney 的原始标题与链接，仅限经济与市场。',disc:'市场信息，不构成投资建议。',city:{sp:'圣保罗',ny:'纽约',ldn:'伦敦',fra:'法兰克福',tky:'东京'},clock:'巴西利亚时间',locale:'zh-CN'}
+};
+const META = {'BRL=X':['usd','US$ 1'],'EURBRL=X':['eur','€ 1'],'GBPBRL=X':['gbp','£ 1'],'^BVSP':['sp'],'^GSPC':['ny'],'^IXIC':['ny'],'^DJI':['ny'],'^FTSE':['ldn'],'^GDAXI':['fra'],'^N225':['tky']};
+const ORDER_FX = ['BRL=X','EURBRL=X','GBPBRL=X'], ORDER_IDX = ['^BVSP','^GSPC','^IXIC','^DJI','^FTSE','^GDAXI','^N225'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let L = 'pt', T = I.pt, quotes = {}, news = [], filter = 'all', lastQ = 0, hl = -1;
+try { const q = new URLSearchParams(location.search).get('lang'); if (I[q]) L = q; } catch (_) {}
+
+const num = (v, d) => Number(v).toLocaleString(T.locale, { minimumFractionDigits: d, maximumFractionDigits: d });
+const dec = it => it.kind === 'fx' ? 4 : (it.price >= 10000 ? 0 : 2);
+const fmtCh = c => c == null ? '—' : (c > 0 ? '▲ ' : c < 0 ? '▼ ' : '') + num(Math.abs(c), 2) + '%';
+const cls = c => c == null || Math.abs(c) < .005 ? 'flat' : c > 0 ? 'up' : 'down';
+const hm = (t, sec) => new Date(t).toLocaleTimeString(T.locale, { hour: '2-digit', minute: '2-digit', second: sec ? '2-digit' : undefined, timeZone: 'America/Sao_Paulo' });
+
+function spark(it) {
+  const s = it.spark || []; if (s.length < 2) return '';
+  const all = it.prev ? [...s, it.prev] : s, mn = Math.min(...all), mx = Math.max(...all), r = (mx - mn) || 1;
+  const x = i => (i / (s.length - 1)) * 100, y = v => 30 - ((v - mn) / r) * 28 - 1;
+  const d = s.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(2) + ' ' + y(v).toFixed(2)).join(' ');
+  const col = it.change >= 0 ? 'var(--up)' : 'var(--down)';
+  return `<svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">${it.prev ? `<line x1="0" x2="100" y1="${y(it.prev).toFixed(2)}" y2="${y(it.prev).toFixed(2)}"/>` : ''}<path class="a" d="${d} L100 30 L0 30 Z" fill="${col}"/><path class="l" d="${d}" stroke="${col}"/></svg>`;
+}
+function card(id, it) {
+  const m = META[id] || [];
+  const name = it ? (it.kind === 'fx' ? T[m[0]] : it.name) : '';
+  const sub = it ? (it.kind === 'fx' ? `${m[1]} = R$` : esc(T.city[m[0]] || '')) : '';
+  const st = it && it.state ? `<b class="${it.state === 'open' ? 'open' : ''}">${it.state === 'open' ? T.open : T.closed}</b>` : '';
+  if (!it) return `<article class="card skel" data-id="${esc(id)}"><span class="nm">${esc(name || id)}</span><span class="ch">0,00%</span><span class="sub">&nbsp;</span><span class="px">0000</span></article>`;
+  const px = (it.kind === 'fx' ? 'R$ ' : '') + num(it.price, dec(it));
+  return `<article class="card" data-id="${esc(id)}" aria-label="${esc(name)} ${esc(px)} ${esc(fmtCh(it.change))}"><span class="nm">${esc(name)}</span><span class="ch ${cls(it.change)}">${fmtCh(it.change)}</span><span class="sub">${sub}${st}</span><span class="px">${esc(px)}</span>${spark(it)}</article>`;
+}
+function renderQuotes(prev) {
+  $('#fx').innerHTML = ORDER_FX.map(id => card(id, quotes[id])).join('');
+  $('#idx').innerHTML = ORDER_IDX.map(id => card(id, quotes[id])).join('') + `<a class="card cta" href="https://wa.me/5548996000549" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="9" width="46" height="46" fill="none" stroke="#d2bb8f"/><path d="M19 20h26v6h-2l-1-4h-7v20l4 1v2H25v-2l4-1V22h-7l-1 4h-2z" fill="#d2bb8f"/></svg><span>${esc(T.cta)}</span><b>WhatsApp ↗</b></a>`;
+  if (prev) for (const id in quotes) { const a = prev[id], b = quotes[id]; if (a && b && a.price !== b.price) { const el = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`); if (el) { el.classList.add(b.price > a.price ? 'flash-up' : 'flash-down'); setTimeout(() => el.classList.remove('flash-up', 'flash-down'), 1400); } } }
+  const items = [...ORDER_FX, ...ORDER_IDX].map(id => quotes[id]).filter(Boolean);
+  const one = items.map(it => `<span><b>${esc(it.kind === 'fx' ? T[META[it.id][0]] : it.name)}</b>${esc((it.kind === 'fx' ? 'R$ ' : '') + num(it.price, dec(it)))}<em class="${cls(it.change)}" style="font-style:normal">${fmtCh(it.change)}</em></span>`).join('');
+  $('#tape').innerHTML = one + one;
+}
+function renderNews() {
+  const l = news.filter(n => filter === 'all' || n.region === filter).slice(0, matchMedia('(max-width: 1100px)').matches ? 15 : 40);
+  const rel = new Intl.RelativeTimeFormat(T.locale, { numeric: 'auto', style: 'short' });
+  const ago = t => { if (!t) return ''; const m = Math.round((t - Date.now()) / 60000); return Math.abs(m) < 60 ? rel.format(m, 'minute') : Math.abs(m) < 1440 ? rel.format(Math.round(m / 60), 'hour') : rel.format(Math.round(m / 1440), 'day'); };
+  $('#list').innerHTML = l.length ? l.map(n => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer"><span class="meta"><b>${esc(n.source)}</b><span>${esc(ago(n.time))}</span></span><h3>${esc(n.title)}</h3></a></li>`).join('') : `<li class="empty">${esc(T.noNews)}</li>`;
+  hl = -1;
+}
+function applyLang() {
+  T = I[L]; document.documentElement.lang = L === 'zh' ? 'zh-Hans' : L === 'pt' ? 'pt-BR' : L;
+  document.title = T.title + ' | Ternus Investimentos';
+  document.querySelectorAll('[data-t]').forEach(el => { const v = T[el.dataset.t]; if (v != null) el.textContent = v; });
+  $('#src').textContent = T.src; $('#lang').value = L; $('#clock').setAttribute('aria-label', T.clock);
+  const home = L === 'pt' ? '/' : '/?lang=' + L; $('#back').href = home; $('#home').href = home;
+  paintFs(); renderQuotes(); renderNews(); setStatus();
+}
+function setStatus() {
+  const ok = Date.now() - lastQ < 5 * 60000;
+  $('#live').classList.toggle('off', !ok); $('#live').lastElementChild.textContent = ok ? T.live : T.off;
+  $('#upd').textContent = lastQ ? T.upd + ' ' + hm(lastQ) : '';
+}
+async function loadQuotes() {
+  try {
+    const r = await fetch(new URL('/api/quotes', location.origin), { cache: 'no-store' }); if (!r.ok) throw 0;
+    const j = await r.json(), prev = { ...quotes }; quotes = {};
+    j.items.forEach(it => quotes[it.id] = it); lastQ = Date.now(); renderQuotes(Object.keys(prev).length ? prev : null);
+  } catch (_) { if (!Object.keys(quotes).length) $('#fx').insertAdjacentHTML('afterend', ''); }
+  setStatus();
+}
+async function loadNews() {
+  try { const r = await fetch(new URL('/api/news', location.origin), { cache: 'no-store' }); if (!r.ok) throw 0; news = (await r.json()).items || []; } catch (_) {}
+  renderNews();
+}
+// relógio
+const tick = () => { $('#clock').textContent = new Date().toLocaleTimeString(T.locale, { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/Sao_Paulo' }); };
+setInterval(tick, 1000);
+// faixa correndo
+let tx = 0; const tape = $('#tape');
+const roll = () => { if (!reduce) { tx -= .55; const h = tape.scrollWidth / 2; if (h && -tx > h) tx += h; tape.style.transform = `translate3d(${tx}px,0,0)`; } requestAnimationFrame(roll); };
+// notícias passando sozinhas em tela cheia / TV
+setInterval(() => {
+  const tv = document.documentElement.classList.contains('tv'); if (!tv) return;
+  const lis = [...document.querySelectorAll('#list li:not(.empty)')]; if (!lis.length) return;
+  lis.forEach(li => li.classList.remove('hl')); hl = (hl + 1) % lis.length; lis[hl].classList.add('hl');
+  const list = $('#list'); list.scrollTo({ top: lis[hl].offsetTop - list.offsetTop - 8, behavior: reduce ? 'auto' : 'smooth' });
+}, 7000);
+// tela cheia
+const root = document.documentElement, fsBtn = $('#fs');
+const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+function paintFs() { const on = isFs(); fsBtn.querySelector('span').textContent = on ? T.fs1 : T.fs0; fsBtn.querySelector('path').setAttribute('d', on ? 'M6 1v5H1M10 1v5h5M6 15v-5H1M10 15v-5h5' : 'M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5'); root.classList.toggle('tv', on); }
+fsBtn.addEventListener('click', async () => { try { if (isFs()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document); else await (root.requestFullscreen || root.webkitRequestFullscreen).call(root); } catch (_) { root.classList.toggle('tv'); } });
+document.addEventListener('fullscreenchange', paintFs); document.addEventListener('webkitfullscreenchange', paintFs);
+document.addEventListener('keydown', e => { if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('select,input')) fsBtn.click(); });
+// filtros e idioma
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderNews(); }));
+$('#lang').addEventListener('change', e => { L = e.target.value; try { const u = new URL(location); if (L === 'pt') u.searchParams.delete('lang'); else u.searchParams.set('lang', L); history.replaceState(null, '', u); } catch (_) {} applyLang(); });
+// início
+applyLang(); tick(); roll(); loadQuotes(); loadNews();
+setInterval(loadQuotes, 60000); setInterval(loadNews, 5 * 60000); setInterval(setStatus, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastQ > 60000) loadQuotes(); });
+}
+</script>
+</body>
+</html>

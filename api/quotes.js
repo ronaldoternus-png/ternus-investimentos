@@ -1,10 +1,26 @@
-// Cotações da Ternus Investimentos. Fonte: Yahoo Finance (moedas e bolsas), com a AwesomeAPI como reserva para moedas.
+// Cotações da Ternus Investimentos. Fontes: Yahoo Finance (moedas, bolsas, Bitcoin, ouro, Brent),
+// AwesomeAPI como reserva para moedas, e Banco Central do Brasil (Selic e IPCA 12 meses, séries do SGS).
 // Cache de 60 s na Vercel: os visitantes recebem dados recentes sem sobrecarregar as fontes.
 const LIST = [
   ['BRL=X', 'USD', 'fx'], ['EURBRL=X', 'EUR', 'fx'], ['GBPBRL=X', 'GBP', 'fx'],
   ['^BVSP', 'Ibovespa', 'index'], ['^GSPC', 'S&P 500', 'index'], ['^IXIC', 'Nasdaq', 'index'], ['^DJI', 'Dow Jones', 'index'],
-  ['^FTSE', 'FTSE 100', 'index'], ['^GDAXI', 'DAX', 'index'], ['^N225', 'Nikkei 225', 'index']
+  ['^FTSE', 'FTSE 100', 'index'], ['^GDAXI', 'DAX', 'index'], ['^N225', 'Nikkei 225', 'index'],
+  ['BTC-USD', 'Bitcoin', 'crypto'], ['GC=F', 'Ouro', 'commodity'], ['BZ=F', 'Brent', 'commodity']
 ];
+// Séries do Banco Central: 432 = meta Selic (% a.a.); 13522 = IPCA acumulado em 12 meses (%).
+const BCB = [['SELIC', 432], ['IPCA12', 13522]];
+async function bcb([id, serie]) {
+  try {
+    // A série da Selic traz datas futuras (a meta vale até a próxima reunião): usamos só até hoje.
+    const j = (await getJSON(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${serie}/dados/ultimos/20?formato=json`, 7000))
+      .filter(d => { const [dd, mm, yy] = d.data.split('/'); return new Date(`${yy}-${mm}-${dd}T00:00:00-03:00`) <= new Date(); });
+    if (!j.length) return null;
+    const last = j[j.length - 1], prev = j.length > 1 ? j[j.length - 2] : null;
+    const v = Number(String(last.valor).replace(',', '.')), pv = prev ? Number(String(prev.valor).replace(',', '.')) : null;
+    if (!isFinite(v)) return null;
+    return { id, name: id, kind: 'macro', price: v, prev: pv, delta: pv != null ? +(v - pv).toFixed(2) : null, date: last.data, spark: [] };
+  } catch (e) { return null; }
+}
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; TernusInvestimentos/1.0)', 'Accept': 'application/json' };
 async function getJSON(url, ms = 6000) {
   const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
@@ -34,10 +50,10 @@ async function awesome() {
   } catch (e) { return {}; }
 }
 module.exports = async (req, res) => {
-  const got = await Promise.all(LIST.map(yahoo));
+  const [got, macro] = await Promise.all([Promise.all(LIST.map(yahoo)), Promise.all(BCB.map(bcb))]);
   const missingFx = LIST.some((l, i) => l[2] === 'fx' && !got[i]);
   const backup = missingFx ? await awesome() : {};
-  const items = LIST.map((l, i) => got[i] || (backup[l[1]] ? { id: l[0], name: l[1], kind: 'fx', ...backup[l[1]], spark: [] } : null)).filter(Boolean);
+  const items = LIST.map((l, i) => got[i] || (backup[l[1]] ? { id: l[0], name: l[1], kind: 'fx', ...backup[l[1]], spark: [] } : null)).filter(Boolean).concat(macro.filter(Boolean));
   res.setHeader('Cache-Control', items.length ? 's-maxage=60, stale-while-revalidate=300' : 'no-store');
   res.status(items.length ? 200 : 502).json({ updated: Date.now(), items });
 };

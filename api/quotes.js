@@ -30,15 +30,19 @@ async function getJSON(url, ms = 6000) {
 async function yahoo([sym, name, kind]) {
   for (const host of ['query1', 'query2']) {
     try {
-      const j = await getJSON(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1d&interval=15m`);
+      const j = await getJSON(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1d&interval=5m`);
       const r = j.chart.result[0], m = r.meta;
       const price = m.regularMarketPrice, prev = m.chartPreviousClose ?? m.previousClose;
       if (typeof price !== 'number') throw new Error('sem preço');
-      const closes = (r.indicators?.quote?.[0]?.close || []).filter(v => typeof v === 'number');
-      const step = Math.max(1, Math.ceil(closes.length / 40));
+      // Pontos do dia com horário: [tempo em ms, valor]. No máximo 90 pontos.
+      const ts = r.timestamp || [], cl = r.indicators?.quote?.[0]?.close || [];
+      let pts = ts.map((t, i) => [t * 1000, cl[i]]).filter(p => typeof p[1] === 'number');
+      if (pts.length > 90) { const step = pts.length / 90; pts = Array.from({ length: 90 }, (_, i) => pts[Math.floor(i * step)]).concat([pts[pts.length - 1]]); }
+      const now = Date.now() / 1000, reg = m.currentTradingPeriod?.regular;
       return { id: sym, name, kind, price, prev, change: prev ? (price / prev - 1) * 100 : null, time: m.regularMarketTime * 1000,
-        state: m.currentTradingPeriod ? (Date.now() / 1000 >= m.currentTradingPeriod.regular.start && Date.now() / 1000 <= m.currentTradingPeriod.regular.end ? 'open' : 'closed') : null,
-        spark: closes.filter((_, i) => i % step === 0 || i === closes.length - 1).map(v => +v.toFixed(4)) };
+        state: reg ? (now >= reg.start && now <= reg.end ? 'open' : 'closed') : null,
+        high: m.regularMarketDayHigh ?? null, low: m.regularMarketDayLow ?? null,
+        spark: pts.map(p => [p[0], +p[1].toFixed(4)]) };
     } catch (e) { /* tenta o outro servidor */ }
   }
   return null;

@@ -66,7 +66,20 @@ select.chip option{background:var(--night2);color:var(--paper)}
 .label span{margin-left:auto;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted)}
 .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:1.4rem}
 .idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.card{position:relative;background:var(--card);padding:1.1rem 1.2rem 1rem;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;gap:.15rem .8rem;overflow:hidden;transition:background-color 1.2s ease}
+.oth{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:1.1rem}
+#l-idx{margin-top:1.2rem}
+.oth .card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;padding:.5rem .8rem;gap:0 .8rem;align-items:baseline}
+.oth .card .hd{display:contents}
+.oth .card .nm{grid-column:1;grid-row:1}
+.oth .card .sub{grid-column:1;grid-row:2}
+.oth .card .px,.fx~.x{grid-column:2;grid-row:1;margin:0;text-align:right}
+.oth .card .ch{grid-column:2;grid-row:2;text-align:right;font-size:.72rem}
+.oth .card svg.sp{display:none}
+.oth .card.macro .px{color:var(--gold2)}
+.card{position:relative;background:var(--card);padding:1.1rem 1.2rem 1rem;display:flex;flex-direction:column;gap:.15rem;overflow:hidden;transition:background-color 1.2s ease}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem}
+.card>*{flex:none}
+.card svg.sp{flex:1 1 auto}
 .card.flash-up{background:#1f2c23}.card.flash-down{background:#2c201d}
 .card.cta{display:flex;flex-direction:column;justify-content:center;gap:.8rem;background:#1b2520;transition:background-color .4s}
 .card.cta:hover{background:#223029}
@@ -103,8 +116,14 @@ select.chip option{background:var(--night2);color:var(--paper)}
 .list li.hl{background:#d2bb8f14}
 .list li.hl h3{color:var(--gold2)}
 .empty{padding:1.2rem .2rem;color:var(--muted);font-size:.86rem}
+.note{display:none;margin-top:.6rem;font-size:.62rem;line-height:1.5;color:var(--muted)}
+.oth .card .sub b{display:none}
+.oth .card .sub{font-size:.66rem}
+.oth .card.macro svg.sp{display:none}
 
-.tape{position:relative;overflow:hidden;border-block:1px solid var(--line);background:#0e1411;padding:.7rem 0;margin-top:.4rem}
+.tape{position:relative;overflow:hidden;border-block:1px solid var(--line);background:#0e1411;padding:.7rem 0;margin-top:.4rem;flex:none}
+.tape-top{margin:0;border-top:0;padding:.55rem 0}
+.tape-top span{font-size:.8rem}
 .tape-track{display:flex;width:max-content;will-change:transform}
 .tape span{display:inline-flex;gap:.55rem;align-items:baseline;padding:0 1.6rem;white-space:nowrap;font-size:.86rem;border-right:1px solid var(--line)}
 .tape span b{font-weight:600;color:var(--gold)}
@@ -116,13 +135,29 @@ select.chip option{background:var(--night2);color:var(--paper)}
  body{height:100svh;display:flex;flex-direction:column;overflow:hidden}
  .board{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
  .news{overflow:hidden}
+ .oth{flex:none}
  .fx,.idx{min-height:0}
- .card{grid-template-rows:auto auto auto minmax(1.6rem,1fr)}
- .card svg.sp,.fx .card svg.sp{height:100%;min-height:1.6rem}
+ .card svg.sp,.fx .card svg.sp{flex:1 1 0;height:auto;min-height:0;margin-top:.35rem}
  .markets{display:flex;flex-direction:column;min-height:0}
- .fx{flex:1.15}.idx{flex:2}
+ .fx{flex:1.15;grid-template-rows:minmax(0,1fr)}.idx{flex:2;grid-template-rows:repeat(2,minmax(0,1fr))}
+ .fx>.card,.idx>.card{height:100%;align-self:stretch}
+ .foot{display:none}
+ .note{display:block}
+}
+@media (min-width:1101px) and (min-height:640px){
+ .card{padding:.8rem 1rem .7rem}
+ .card .px{font-size:clamp(1.6rem,min(2.5vw,4.6svh),2.8rem);margin-top:.25rem}
+ .fx .card .px{font-size:clamp(2rem,min(3.4vw,6.2svh),3.8rem)}
+ .oth .card .px{font-size:clamp(1.1rem,min(1.5vw,2.8svh),1.6rem)}
+ .card .sub{font-size:.68rem}
+ .oth .card{padding:.45rem .8rem}
+ .markets .label{margin-bottom:.55rem}
+ #l-idx{margin-top:.9rem}
  .news{min-height:0}
  .list{flex:1}
+}
+@media (min-width:1101px) and (min-height:640px){
+ .note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 .tv .foot{display:none}
 .idx .card:last-child{grid-column:span 1}
@@ -142,6 +177,7 @@ select.chip option{background:var(--night2);color:var(--paper)}
   <a class="chip" id="back" href="/"><span data-t="back">Voltar ao site</span></a>
  </div>
 </header>
+<div class="tape tape-top" aria-hidden="true"><div class="tape-track" id="tape2"></div></div>
 
 <main class="board">
  <section class="markets" aria-labelledby="l-fx">
@@ -151,6 +187,8 @@ select.chip option{background:var(--night2);color:var(--paper)}
   <div class="idx" id="idx"></div>
  </section>
  <section class="news" aria-labelledby="l-news">
+  <h2 class="label" id="l-oth"><em data-t="grp3" style="font-style:normal">Commodities, cripto e juros</em></h2>
+  <div class="oth" id="oth"></div>
   <h2 class="label" id="l-news"><em data-t="news" style="font-style:normal">Notícias do mercado</em></h2>
   <div class="tabs" role="group" aria-label="Filtro de notícias">
    <button type="button" data-f="all" aria-pressed="true" data-t="all">Todas</button>
@@ -158,6 +196,7 @@ select.chip option{background:var(--night2);color:var(--paper)}
    <button type="button" data-f="world" aria-pressed="false" data-t="world">Mundo</button>
   </div>
   <ul class="list" id="list" aria-live="polite"></ul>
+  <p class="note" id="src2"></p>
  </section>
 </main>
 <div class="tape" aria-hidden="true"><div class="tape-track" id="tape"></div></div>
@@ -166,16 +205,16 @@ select.chip option{background:var(--night2);color:var(--paper)}
 <script>
 {
 const I = {
- pt:{cta:"Imóveis e negócios conduzidos com discrição",title:'Indicadores de mercado',live:'Ao vivo',off:'Reconectando',upd:'Atualizado às',fs0:'Tela cheia',fs1:'Sair da tela cheia',back:'Voltar ao site',fx:'Moedas em reais',idx:'Principais bolsas',pts:'em pontos',news:'Notícias do mercado',all:'Todas',br:'Brasil',world:'Mundo',open:'Aberta',closed:'Fechada',usd:'Dólar',eur:'Euro',gbp:'Libra',noNews:'As notícias não carregaram agora. A página tenta de novo em instantes.',noData:'Cotações indisponíveis no momento. Tentando de novo.',src:'Cotações: Yahoo Finance, com atraso de até 15 minutos conforme a bolsa. Notícias: títulos e links originais de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, só de economia e mercados.',disc:'Informação de mercado, não é recomendação de investimento.',city:{sp:'São Paulo',ny:'Nova York',ldn:'Londres',fra:'Frankfurt',tky:'Tóquio'},clock:'Horário de Brasília',locale:'pt-BR'},
- en:{cta:"Discreet real estate and business dealings",title:'Market indicators',live:'Live',off:'Reconnecting',upd:'Updated at',fs0:'Full screen',fs1:'Exit full screen',back:'Back to site',fx:'Currencies in reais',idx:'Major stock indices',pts:'in points',news:'Market news',all:'All',br:'Brazil',world:'World',open:'Open',closed:'Closed',usd:'US dollar',eur:'Euro',gbp:'Pound',noNews:'News could not load right now. The page will try again shortly.',noData:'Quotes unavailable right now. Retrying.',src:'Quotes: Yahoo Finance, delayed up to 15 minutes depending on the exchange. News: original headlines and links from BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 and InfoMoney, economy and markets only.',disc:'Market information, not investment advice.',city:{sp:'São Paulo',ny:'New York',ldn:'London',fra:'Frankfurt',tky:'Tokyo'},clock:'Brasília time',locale:'en-GB'},
- es:{cta:"Inmuebles y negocios con discreción",title:'Indicadores de mercado',live:'En vivo',off:'Reconectando',upd:'Actualizado a las',fs0:'Pantalla completa',fs1:'Salir de pantalla completa',back:'Volver al sitio',fx:'Monedas en reales',idx:'Principales bolsas',pts:'en puntos',news:'Noticias del mercado',all:'Todas',br:'Brasil',world:'Mundo',open:'Abierta',closed:'Cerrada',usd:'Dólar',eur:'Euro',gbp:'Libra',noNews:'Las noticias no cargaron ahora. La página lo intentará de nuevo.',noData:'Cotizaciones no disponibles. Reintentando.',src:'Cotizaciones: Yahoo Finance, con retraso de hasta 15 minutos según la bolsa. Noticias: titulares y enlaces originales de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, solo economía y mercados.',disc:'Información de mercado, no es una recomendación de inversión.',city:{sp:'São Paulo',ny:'Nueva York',ldn:'Londres',fra:'Fráncfort',tky:'Tokio'},clock:'Hora de Brasilia',locale:'es-ES'},
- fr:{cta:"Immobilier et affaires en toute discrétion",title:'Indicateurs de marché',live:'En direct',off:'Reconnexion',upd:'Mis à jour à',fs0:'Plein écran',fs1:'Quitter le plein écran',back:'Retour au site',fx:'Devises en réaux',idx:'Principales bourses',pts:'en points',news:'Actualités des marchés',all:'Toutes',br:'Brésil',world:'Monde',open:'Ouverte',closed:'Fermée',usd:'Dollar',eur:'Euro',gbp:'Livre',noNews:'Les actualités ne se chargent pas pour le moment. Nouvel essai sous peu.',noData:'Cotations indisponibles. Nouvel essai.',src:'Cotations : Yahoo Finance, avec un délai pouvant aller jusqu’à 15 minutes selon la bourse. Actualités : titres et liens originaux de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 et InfoMoney, économie et marchés uniquement.',disc:'Information de marché, pas un conseil en investissement.',city:{sp:'São Paulo',ny:'New York',ldn:'Londres',fra:'Francfort',tky:'Tokyo'},clock:'Heure de Brasília',locale:'fr-FR'},
- it:{cta:"Immobili e affari con discrezione",title:'Indicatori di mercato',live:'In diretta',off:'Riconnessione',upd:'Aggiornato alle',fs0:'Schermo intero',fs1:'Esci da schermo intero',back:'Torna al sito',fx:'Valute in reais',idx:'Principali borse',pts:'in punti',news:'Notizie di mercato',all:'Tutte',br:'Brasile',world:'Mondo',open:'Aperta',closed:'Chiusa',usd:'Dollaro',eur:'Euro',gbp:'Sterlina',noNews:'Le notizie non si caricano ora. La pagina riproverà a breve.',noData:'Quotazioni non disponibili. Nuovo tentativo.',src:'Quotazioni: Yahoo Finance, con ritardo fino a 15 minuti secondo la borsa. Notizie: titoli e link originali di BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, solo economia e mercati.',disc:'Informazione di mercato, non è una raccomandazione di investimento.',city:{sp:'San Paolo',ny:'New York',ldn:'Londra',fra:'Francoforte',tky:'Tokyo'},clock:'Ora di Brasília',locale:'it-IT'},
- de:{cta:"Diskrete Immobilien- und Unternehmensgeschäfte",title:'Marktdaten',live:'Live',off:'Neue Verbindung',upd:'Aktualisiert um',fs0:'Vollbild',fs1:'Vollbild beenden',back:'Zur Website',fx:'Währungen in Real',idx:'Wichtige Börsenindizes',pts:'in Punkten',news:'Marktnachrichten',all:'Alle',br:'Brasilien',world:'Welt',open:'Geöffnet',closed:'Geschlossen',usd:'US-Dollar',eur:'Euro',gbp:'Pfund',noNews:'Nachrichten konnten gerade nicht geladen werden. Neuer Versuch in Kürze.',noData:'Kurse derzeit nicht verfügbar. Neuer Versuch.',src:'Kurse: Yahoo Finance, je nach Börse bis zu 15 Minuten verzögert. Nachrichten: Originaltitel und Links von BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 und InfoMoney, nur Wirtschaft und Märkte.',disc:'Marktinformation, keine Anlageberatung.',city:{sp:'São Paulo',ny:'New York',ldn:'London',fra:'Frankfurt',tky:'Tokio'},clock:'Uhrzeit Brasília',locale:'de-DE'},
- zh:{cta:"以审慎方式推进房地产与企业交易",title:'市场指标',live:'实时',off:'重新连接中',upd:'更新于',fs0:'全屏',fs1:'退出全屏',back:'返回网站',fx:'货币兑雷亚尔',idx:'主要股指',pts:'点',news:'市场新闻',all:'全部',br:'巴西',world:'全球',open:'交易中',closed:'已收盘',usd:'美元',eur:'欧元',gbp:'英镑',noNews:'新闻暂时无法加载，稍后将自动重试。',noData:'行情暂不可用，正在重试。',src:'行情：Yahoo Finance，视交易所延迟最多15分钟。新闻：BBC、《纽约时报》、《卫报》、CNBC、MarketWatch、Agência Brasil、g1 和 InfoMoney 的原始标题与链接，仅限经济与市场。',disc:'市场信息，不构成投资建议。',city:{sp:'圣保罗',ny:'纽约',ldn:'伦敦',fra:'法兰克福',tky:'东京'},clock:'巴西利亚时间',locale:'zh-CN'}
+ pt:{grp3:"Commodities, cripto e juros",btc:"Bitcoin",gold:"Ouro",brent:"Petróleo Brent",selic:"Taxa Selic",ipca:"IPCA",uBtc:"US$ por bitcoin",uGold:"US$ por onça",uBrent:"US$ por barril",uSelic:"meta, % ao ano",uIpca:"acumulado em 12 meses",pp:"p.p.",srcM:"Selic e IPCA: Banco Central do Brasil.",cta:"Imóveis e negócios conduzidos com discrição",title:'Indicadores de mercado',live:'Ao vivo',off:'Reconectando',upd:'Atualizado às',fs0:'Tela cheia',fs1:'Sair da tela cheia',back:'Voltar ao site',fx:'Moedas em reais',idx:'Principais bolsas',pts:'em pontos',news:'Notícias do mercado',all:'Todas',br:'Brasil',world:'Mundo',open:'Aberta',closed:'Fechada',usd:'Dólar',eur:'Euro',gbp:'Libra',noNews:'As notícias não carregaram agora. A página tenta de novo em instantes.',noData:'Cotações indisponíveis no momento. Tentando de novo.',src:'Cotações: Yahoo Finance, com atraso de até 15 minutos conforme a bolsa. Notícias: títulos e links originais de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, só de economia e mercados.',disc:'Informação de mercado, não é recomendação de investimento.',city:{sp:'São Paulo',ny:'Nova York',ldn:'Londres',fra:'Frankfurt',tky:'Tóquio'},clock:'Horário de Brasília',locale:'pt-BR'},
+ en:{grp3:"Commodities, crypto and rates",btc:"Bitcoin",gold:"Gold",brent:"Brent crude",selic:"Selic rate",ipca:"IPCA inflation",uBtc:"US$ per bitcoin",uGold:"US$ per ounce",uBrent:"US$ per barrel",uSelic:"target, % a year",uIpca:"last 12 months",pp:"pp",srcM:"Selic and IPCA: Central Bank of Brazil.",cta:"Discreet real estate and business dealings",title:'Market indicators',live:'Live',off:'Reconnecting',upd:'Updated at',fs0:'Full screen',fs1:'Exit full screen',back:'Back to site',fx:'Currencies in reais',idx:'Major stock indices',pts:'in points',news:'Market news',all:'All',br:'Brazil',world:'World',open:'Open',closed:'Closed',usd:'US dollar',eur:'Euro',gbp:'Pound',noNews:'News could not load right now. The page will try again shortly.',noData:'Quotes unavailable right now. Retrying.',src:'Quotes: Yahoo Finance, delayed up to 15 minutes depending on the exchange. News: original headlines and links from BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 and InfoMoney, economy and markets only.',disc:'Market information, not investment advice.',city:{sp:'São Paulo',ny:'New York',ldn:'London',fra:'Frankfurt',tky:'Tokyo'},clock:'Brasília time',locale:'en-GB'},
+ es:{grp3:"Materias primas, cripto y tasas",btc:"Bitcoin",gold:"Oro",brent:"Petróleo Brent",selic:"Tasa Selic",ipca:"IPCA",uBtc:"US$ por bitcoin",uGold:"US$ por onza",uBrent:"US$ por barril",uSelic:"meta, % anual",uIpca:"acumulado en 12 meses",pp:"p.p.",srcM:"Selic e IPCA: Banco Central de Brasil.",cta:"Inmuebles y negocios con discreción",title:'Indicadores de mercado',live:'En vivo',off:'Reconectando',upd:'Actualizado a las',fs0:'Pantalla completa',fs1:'Salir de pantalla completa',back:'Volver al sitio',fx:'Monedas en reales',idx:'Principales bolsas',pts:'en puntos',news:'Noticias del mercado',all:'Todas',br:'Brasil',world:'Mundo',open:'Abierta',closed:'Cerrada',usd:'Dólar',eur:'Euro',gbp:'Libra',noNews:'Las noticias no cargaron ahora. La página lo intentará de nuevo.',noData:'Cotizaciones no disponibles. Reintentando.',src:'Cotizaciones: Yahoo Finance, con retraso de hasta 15 minutos según la bolsa. Noticias: titulares y enlaces originales de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, solo economía y mercados.',disc:'Información de mercado, no es una recomendación de inversión.',city:{sp:'São Paulo',ny:'Nueva York',ldn:'Londres',fra:'Fráncfort',tky:'Tokio'},clock:'Hora de Brasilia',locale:'es-ES'},
+ fr:{grp3:"Matières premières, crypto et taux",btc:"Bitcoin",gold:"Or",brent:"Pétrole Brent",selic:"Taux Selic",ipca:"Inflation IPCA",uBtc:"US$ par bitcoin",uGold:"US$ par once",uBrent:"US$ par baril",uSelic:"objectif, % par an",uIpca:"sur 12 mois",pp:"pt",srcM:"Selic et IPCA : Banque centrale du Brésil.",cta:"Immobilier et affaires en toute discrétion",title:'Indicateurs de marché',live:'En direct',off:'Reconnexion',upd:'Mis à jour à',fs0:'Plein écran',fs1:'Quitter le plein écran',back:'Retour au site',fx:'Devises en réaux',idx:'Principales bourses',pts:'en points',news:'Actualités des marchés',all:'Toutes',br:'Brésil',world:'Monde',open:'Ouverte',closed:'Fermée',usd:'Dollar',eur:'Euro',gbp:'Livre',noNews:'Les actualités ne se chargent pas pour le moment. Nouvel essai sous peu.',noData:'Cotations indisponibles. Nouvel essai.',src:'Cotations : Yahoo Finance, avec un délai pouvant aller jusqu’à 15 minutes selon la bourse. Actualités : titres et liens originaux de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 et InfoMoney, économie et marchés uniquement.',disc:'Information de marché, pas un conseil en investissement.',city:{sp:'São Paulo',ny:'New York',ldn:'Londres',fra:'Francfort',tky:'Tokyo'},clock:'Heure de Brasília',locale:'fr-FR'},
+ it:{grp3:"Materie prime, cripto e tassi",btc:"Bitcoin",gold:"Oro",brent:"Petrolio Brent",selic:"Tasso Selic",ipca:"Inflazione IPCA",uBtc:"US$ per bitcoin",uGold:"US$ per oncia",uBrent:"US$ per barile",uSelic:"obiettivo, % annuo",uIpca:"ultimi 12 mesi",pp:"p.p.",srcM:"Selic e IPCA: Banca centrale del Brasile.",cta:"Immobili e affari con discrezione",title:'Indicatori di mercato',live:'In diretta',off:'Riconnessione',upd:'Aggiornato alle',fs0:'Schermo intero',fs1:'Esci da schermo intero',back:'Torna al sito',fx:'Valute in reais',idx:'Principali borse',pts:'in punti',news:'Notizie di mercato',all:'Tutte',br:'Brasile',world:'Mondo',open:'Aperta',closed:'Chiusa',usd:'Dollaro',eur:'Euro',gbp:'Sterlina',noNews:'Le notizie non si caricano ora. La pagina riproverà a breve.',noData:'Quotazioni non disponibili. Nuovo tentativo.',src:'Quotazioni: Yahoo Finance, con ritardo fino a 15 minuti secondo la borsa. Notizie: titoli e link originali di BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, solo economia e mercati.',disc:'Informazione di mercato, non è una raccomandazione di investimento.',city:{sp:'San Paolo',ny:'New York',ldn:'Londra',fra:'Francoforte',tky:'Tokyo'},clock:'Ora di Brasília',locale:'it-IT'},
+ de:{grp3:"Rohstoffe, Krypto und Zinsen",btc:"Bitcoin",gold:"Gold",brent:"Brent-Öl",selic:"Selic-Leitzins",ipca:"Inflation IPCA",uBtc:"US$ je Bitcoin",uGold:"US$ je Unze",uBrent:"US$ je Barrel",uSelic:"Ziel, % pro Jahr",uIpca:"letzte 12 Monate",pp:"Pp.",srcM:"Selic und IPCA: Brasilianische Zentralbank.",cta:"Diskrete Immobilien- und Unternehmensgeschäfte",title:'Marktdaten',live:'Live',off:'Neue Verbindung',upd:'Aktualisiert um',fs0:'Vollbild',fs1:'Vollbild beenden',back:'Zur Website',fx:'Währungen in Real',idx:'Wichtige Börsenindizes',pts:'in Punkten',news:'Marktnachrichten',all:'Alle',br:'Brasilien',world:'Welt',open:'Geöffnet',closed:'Geschlossen',usd:'US-Dollar',eur:'Euro',gbp:'Pfund',noNews:'Nachrichten konnten gerade nicht geladen werden. Neuer Versuch in Kürze.',noData:'Kurse derzeit nicht verfügbar. Neuer Versuch.',src:'Kurse: Yahoo Finance, je nach Börse bis zu 15 Minuten verzögert. Nachrichten: Originaltitel und Links von BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 und InfoMoney, nur Wirtschaft und Märkte.',disc:'Marktinformation, keine Anlageberatung.',city:{sp:'São Paulo',ny:'New York',ldn:'London',fra:'Frankfurt',tky:'Tokio'},clock:'Uhrzeit Brasília',locale:'de-DE'},
+ zh:{grp3:"大宗商品、加密货币与利率",btc:"比特币",gold:"黄金",brent:"布伦特原油",selic:"Selic 基准利率",ipca:"IPCA 通胀",uBtc:"美元/枚",uGold:"美元/盎司",uBrent:"美元/桶",uSelic:"目标利率，年化 %",uIpca:"近12个月",pp:"个百分点",srcM:"Selic 与 IPCA：巴西中央银行。",cta:"以审慎方式推进房地产与企业交易",title:'市场指标',live:'实时',off:'重新连接中',upd:'更新于',fs0:'全屏',fs1:'退出全屏',back:'返回网站',fx:'货币兑雷亚尔',idx:'主要股指',pts:'点',news:'市场新闻',all:'全部',br:'巴西',world:'全球',open:'交易中',closed:'已收盘',usd:'美元',eur:'欧元',gbp:'英镑',noNews:'新闻暂时无法加载，稍后将自动重试。',noData:'行情暂不可用，正在重试。',src:'行情：Yahoo Finance，视交易所延迟最多15分钟。新闻：BBC、《纽约时报》、《卫报》、CNBC、MarketWatch、Agência Brasil、g1 和 InfoMoney 的原始标题与链接，仅限经济与市场。',disc:'市场信息，不构成投资建议。',city:{sp:'圣保罗',ny:'纽约',ldn:'伦敦',fra:'法兰克福',tky:'东京'},clock:'巴西利亚时间',locale:'zh-CN'}
 };
-const META = {'BRL=X':['usd','US$ 1'],'EURBRL=X':['eur','€ 1'],'GBPBRL=X':['gbp','£ 1'],'^BVSP':['sp'],'^GSPC':['ny'],'^IXIC':['ny'],'^DJI':['ny'],'^FTSE':['ldn'],'^GDAXI':['fra'],'^N225':['tky']};
-const ORDER_FX = ['BRL=X','EURBRL=X','GBPBRL=X'], ORDER_IDX = ['^BVSP','^GSPC','^IXIC','^DJI','^FTSE','^GDAXI','^N225'];
+const META = {'BTC-USD':['btc','uBtc'],'GC=F':['gold','uGold'],'BZ=F':['brent','uBrent'],'SELIC':['selic','uSelic'],'IPCA12':['ipca','uIpca'],'BRL=X':['usd','US$ 1'],'EURBRL=X':['eur','€ 1'],'GBPBRL=X':['gbp','£ 1'],'^BVSP':['sp'],'^GSPC':['ny'],'^IXIC':['ny'],'^DJI':['ny'],'^FTSE':['ldn'],'^GDAXI':['fra'],'^N225':['tky']};
+const ORDER_FX = ['BRL=X','EURBRL=X','GBPBRL=X'], ORDER_IDX = ['^BVSP','^GSPC','^IXIC','^DJI','^FTSE','^GDAXI','^N225'], ORDER_OTH = ['BTC-USD','GC=F','BZ=F','SELIC','IPCA12'];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -183,7 +222,11 @@ let L = 'pt', T = I.pt, quotes = {}, news = [], filter = 'all', lastQ = 0, hl = 
 try { const q = new URLSearchParams(location.search).get('lang'); if (I[q]) L = q; } catch (_) {}
 
 const num = (v, d) => Number(v).toLocaleString(T.locale, { minimumFractionDigits: d, maximumFractionDigits: d });
-const dec = it => it.kind === 'fx' ? 4 : (it.price >= 10000 ? 0 : 2);
+const dec = it => it.kind === 'fx' ? 4 : it.kind === 'macro' ? 2 : (it.price >= 10000 ? 0 : 2);
+const pre = it => it.kind === 'fx' ? 'R$ ' : (it.kind === 'crypto' || it.kind === 'commodity') ? 'US$ ' : '';
+const post = it => it.kind === 'macro' ? '%' : '';
+const label = it => it.kind === 'index' ? it.name : T[META[it.id][0]];
+const refDate = it => { if (!it.date) return ''; const [d, m, y] = it.date.split('/'); return it.id === 'IPCA12' ? new Date(+y, +m - 1, 1).toLocaleDateString(T.locale, { month: 'short', year: 'numeric' }) : new Date(+y, +m - 1, +d).toLocaleDateString(T.locale, { day: '2-digit', month: '2-digit', year: 'numeric' }); };
 const fmtCh = c => c == null ? '—' : (c > 0 ? '▲ ' : c < 0 ? '▼ ' : '') + num(Math.abs(c), 2) + '%';
 const cls = c => c == null || Math.abs(c) < .005 ? 'flat' : c > 0 ? 'up' : 'down';
 const hm = (t, sec) => new Date(t).toLocaleTimeString(T.locale, { hour: '2-digit', minute: '2-digit', second: sec ? '2-digit' : undefined, timeZone: 'America/Sao_Paulo' });
@@ -198,20 +241,26 @@ function spark(it) {
 }
 function card(id, it) {
   const m = META[id] || [];
-  const name = it ? (it.kind === 'fx' ? T[m[0]] : it.name) : '';
-  const sub = it ? (it.kind === 'fx' ? `${m[1]} = R$` : esc(T.city[m[0]] || '')) : '';
-  const st = it && it.state ? `<b class="${it.state === 'open' ? 'open' : ''}">${it.state === 'open' ? T.open : T.closed}</b>` : '';
-  if (!it) return `<article class="card skel" data-id="${esc(id)}"><span class="nm">${esc(name || id)}</span><span class="ch">0,00%</span><span class="sub">&nbsp;</span><span class="px">0000</span></article>`;
-  const px = (it.kind === 'fx' ? 'R$ ' : '') + num(it.price, dec(it));
-  return `<article class="card" data-id="${esc(id)}" aria-label="${esc(name)} ${esc(px)} ${esc(fmtCh(it.change))}"><span class="nm">${esc(name)}</span><span class="ch ${cls(it.change)}">${fmtCh(it.change)}</span><span class="sub">${sub}${st}</span><span class="px">${esc(px)}</span>${spark(it)}</article>`;
+  if (!it) return `<article class="card skel" data-id="${esc(id)}"><div class="hd"><span class="nm">${esc(T[m[0]] || id)}</span><span class="ch">0,00%</span></div><span class="sub">&nbsp;</span><span class="px">0000</span></article>`;
+  const name = label(it);
+  let sub = '', ch = '', chc = 'flat';
+  if (it.kind === 'fx') sub = `${m[1]} = R$`;
+  else if (it.kind === 'index') sub = esc(T.city[m[0]] || '');
+  else sub = esc(T[m[1]] || '');
+  if (it.kind === 'macro') { sub += ` · ${esc(refDate(it))}`; ch = it.delta ? (it.delta > 0 ? '▲ ' : '▼ ') + num(Math.abs(it.delta), 2) + ' ' + T.pp : '='; }
+  else { ch = fmtCh(it.change); chc = cls(it.change); }
+  const st = it.state && it.kind !== 'crypto' ? `<b class="${it.state === 'open' ? 'open' : ''}">${it.state === 'open' ? T.open : T.closed}</b>` : '';
+  const px = pre(it) + num(it.price, it.id === 'BTC-USD' ? 0 : dec(it)) + post(it);
+  return `<article class="card ${it.kind}" data-id="${esc(id)}" aria-label="${esc(name)} ${esc(px)} ${esc(ch)}"><div class="hd"><span class="nm">${esc(name)}</span><span class="ch ${chc}">${esc(ch)}</span></div><span class="sub">${sub}${st}</span><span class="px">${esc(px)}</span>${spark(it)}</article>`;
 }
 function renderQuotes(prev) {
   $('#fx').innerHTML = ORDER_FX.map(id => card(id, quotes[id])).join('');
+  $('#oth').innerHTML = ORDER_OTH.map(id => card(id, quotes[id])).join('');
   $('#idx').innerHTML = ORDER_IDX.map(id => card(id, quotes[id])).join('') + `<a class="card cta" href="https://wa.me/5548996000549" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="9" width="46" height="46" fill="none" stroke="#d2bb8f"/><path d="M19 20h26v6h-2l-1-4h-7v20l4 1v2H25v-2l4-1V22h-7l-1 4h-2z" fill="#d2bb8f"/></svg><span>${esc(T.cta)}</span><b>WhatsApp ↗</b></a>`;
   if (prev) for (const id in quotes) { const a = prev[id], b = quotes[id]; if (a && b && a.price !== b.price) { const el = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`); if (el) { el.classList.add(b.price > a.price ? 'flash-up' : 'flash-down'); setTimeout(() => el.classList.remove('flash-up', 'flash-down'), 1400); } } }
-  const items = [...ORDER_FX, ...ORDER_IDX].map(id => quotes[id]).filter(Boolean);
-  const one = items.map(it => `<span><b>${esc(it.kind === 'fx' ? T[META[it.id][0]] : it.name)}</b>${esc((it.kind === 'fx' ? 'R$ ' : '') + num(it.price, dec(it)))}<em class="${cls(it.change)}" style="font-style:normal">${fmtCh(it.change)}</em></span>`).join('');
-  $('#tape').innerHTML = one + one;
+  const items = [...ORDER_FX, ...ORDER_IDX, ...ORDER_OTH].map(id => quotes[id]).filter(Boolean);
+  const one = items.map(it => `<span><b>${esc(label(it))}</b>${esc(pre(it) + num(it.price, it.id === 'BTC-USD' ? 0 : dec(it)) + post(it))}${it.kind === 'macro' ? '' : `<em class="${cls(it.change)}" style="font-style:normal">${fmtCh(it.change)}</em>`}</span>`).join('');
+  $('#tape').innerHTML = one + one; $('#tape2').innerHTML = one + one;
 }
 function renderNews() {
   const l = news.filter(n => filter === 'all' || n.region === filter).slice(0, matchMedia('(max-width: 1100px)').matches ? 15 : 40);
@@ -224,7 +273,7 @@ function applyLang() {
   T = I[L]; document.documentElement.lang = L === 'zh' ? 'zh-Hans' : L === 'pt' ? 'pt-BR' : L;
   document.title = T.title + ' | Ternus Investimentos';
   document.querySelectorAll('[data-t]').forEach(el => { const v = T[el.dataset.t]; if (v != null) el.textContent = v; });
-  $('#src').textContent = T.src; $('#lang').value = L; $('#clock').setAttribute('aria-label', T.clock);
+  $('#src').textContent = T.src + ' ' + T.srcM; $('#src2').textContent = T.src + ' ' + T.srcM + ' ' + T.disc; $('#src2').title = $('#src2').textContent; $('#lang').value = L; $('#clock').setAttribute('aria-label', T.clock);
   const home = L === 'pt' ? '/' : '/?lang=' + L; $('#back').href = home; $('#home').href = home;
   paintFs(); renderQuotes(); renderNews(); setStatus();
 }
@@ -249,8 +298,14 @@ async function loadNews() {
 const tick = () => { $('#clock').textContent = new Date().toLocaleTimeString(T.locale, { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/Sao_Paulo' }); };
 setInterval(tick, 1000);
 // faixa correndo
-let tx = 0; const tape = $('#tape');
-const roll = () => { if (!reduce) { tx -= .55; const h = tape.scrollWidth / 2; if (h && -tx > h) tx += h; tape.style.transform = `translate3d(${tx}px,0,0)`; } requestAnimationFrame(roll); };
+let tx = 0, tx2 = null; const tape = $('#tape'), tape2 = $('#tape2');
+const roll = () => {
+  if (!reduce) {
+    const h = tape.scrollWidth / 2; tx -= .55; if (h && -tx > h) tx += h; tape.style.transform = `translate3d(${tx}px,0,0)`;
+    const h2 = tape2.scrollWidth / 2; if (h2) { if (tx2 === null) tx2 = -h2; tx2 += .45; if (tx2 > 0) tx2 -= h2; tape2.style.transform = `translate3d(${tx2}px,0,0)`; }
+  }
+  requestAnimationFrame(roll);
+};
 // notícias passando sozinhas em tela cheia / TV
 setInterval(() => {
   const tv = document.documentElement.classList.contains('tv'); if (!tv) return;

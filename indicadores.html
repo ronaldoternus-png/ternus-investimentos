@@ -301,6 +301,103 @@ body{background:radial-gradient(120% 60% at 70% -10%,#16201a 0%,var(--night) 55%
  .cd-bar{padding:.6rem 1rem 0}.cd-chart{margin:.3rem .2rem 0 1rem}.cd-ft{padding:.5rem 1rem .7rem}
  .cd-leg{font-size:.64rem;gap:.1rem .6rem}
 }
+
+/* ===== imóveis e juros ===== */
+#l-re{margin-top:1.2rem}
+.re{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5rem}
+.card.tile{padding:.6rem .7rem .55rem;gap:0}
+.card.tile .hd{justify-content:space-between;gap:.3rem}
+.card.tile .ch{font-size:.62rem;padding:.2rem .32rem}
+.card.tile .px{font-size:clamp(1.05rem,1.45vw,1.5rem)!important;margin-top:.4rem;letter-spacing:-.02em}
+.card.tile .sub{margin-top:.2rem;font-size:.6rem;line-height:1.3;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.tile.real{background:linear-gradient(160deg,#1f2a22,#141b17);border-color:#d2bb8f40}
+.card.tile.real .px{color:var(--gold2)}
+.card.tile.macro .px{color:var(--paper)}
+.card.tile .open-hint{display:none}
+@media (max-width:1100px){.re{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.re{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== expectativas ===== */
+.radar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin:-.6rem 0 1.1rem;overflow:hidden}
+.radar[hidden]{display:none}
+.radar .cp{display:flex;flex-direction:column;justify-content:center;gap:.2rem;padding:.6rem .9rem;border-right:1px solid var(--line);min-width:7.5rem}
+.radar .cp .k{font:600 .56rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.radar .cp b{font:600 1.2rem/1.1 var(--sans);letter-spacing:-.02em}
+.radar .cp .when{font:600 .66rem/1 var(--sans);color:var(--gold);letter-spacing:.04em}
+.radar .cp.hot{background:#d2bb8f12}.radar .cp.hot .when{color:var(--night);background:var(--gold);padding:.25rem .4rem;border-radius:.25rem;align-self:flex-start}
+.fc{width:100%;border-collapse:collapse;font-size:.72rem}
+.fc th,.fc td{padding:.28rem .7rem;text-align:right;white-space:nowrap}
+.fc th:first-child,.fc td:first-child{text-align:left;color:var(--muted)}
+.fc thead th{font:600 .56rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line)}
+.fc tbody td{font-weight:500}
+.fc tbody tr+tr td{border-top:1px solid #ffffff0a}
+/* ===== alertas ===== */
+.alerts{position:relative;display:flex;align-items:center;gap:1rem;padding:.55rem var(--g);background:linear-gradient(90deg,#141c17,#0d130f);border-bottom:1px solid var(--line);min-height:2.9rem}
+.alerts[hidden]{display:none}
+.alerts.hot{background:linear-gradient(90deg,#2a2618,#121812 60%);border-bottom-color:#d2bb8f44}
+.al-tag{display:inline-flex;align-items:center;gap:.5rem;font:700 .64rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.al-tag i{width:.5rem;height:.5rem;border-radius:50%;background:var(--gold)}
+@media (prefers-reduced-motion:no-preference){.alerts.hot .al-tag i{animation:alp 1.6s infinite}}
+@keyframes alp{0%{box-shadow:0 0 0 0 #d2bb8fbb}80%{box-shadow:0 0 0 .5rem #d2bb8f00}}
+.al-track{position:relative;flex:1;min-height:1.6rem}
+.al{position:absolute;inset:0;display:flex;align-items:center;gap:.8rem;margin:0;opacity:0;transform:translateY(.4rem);transition:opacity .5s,transform .5s;pointer-events:none;white-space:nowrap;overflow:hidden}
+.al.on{opacity:1;transform:none;pointer-events:auto}
+.al b{font:700 .66rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:.32rem .5rem;border-radius:.3rem;background:#ffffff12;color:var(--mist)}
+.al.today b,.al.tomorrow b{background:var(--gold);color:var(--night)}
+.al.move.up b{background:#5fcf9226;color:var(--up)}.al.move.down b{background:#ef7f6c26;color:var(--down)}
+.al span{font:500 1.02rem/1.2 var(--sans);letter-spacing:-.005em;overflow:hidden;text-overflow:ellipsis}
+.al-dots{display:flex;gap:.3rem}
+.al-dots i{width:.38rem;height:.38rem;border-radius:50%;background:#ffffff26;transition:background-color .3s}
+.al-dots i.on{background:var(--gold)}
+@media (max-width:760px){.al span{font-size:.86rem;white-space:normal;line-height:1.25}.al{white-space:normal}.al-track{min-height:2.4rem}.al-tag span{display:none}}
+@media (min-width:1101px) and (min-height:640px){
+ #l-re{margin-top:.8rem}
+ .re{flex:none}
+ .radar{flex:none}
+}
+@media (min-width:1101px) and (min-height:640px) and (max-height:860px){
+ .card.tile .sub{display:none}
+ .card.tile{padding:.5rem .65rem}
+ .alerts{padding:.4rem var(--g);min-height:2.4rem}
+ .al span{font-size:.9rem}
+ #l-re{margin-top:.6rem}
+ .markets .label{margin-bottom:.45rem}
+}
+
+/* ===== ajuste de espaço (v4) ===== */
+.pv{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .7rem}
+.pv .mv{margin-top:0;align-self:center}
+.oth .card .pv{display:contents}
+.card.tile .tk{white-space:nowrap}
+.card.tile .hd{flex-wrap:nowrap}
+@media (min-width:1101px) and (min-height:640px){
+ .fx{flex:1}.idx{flex:1.55}
+ .card .pv{margin-top:.35rem}
+ .card .px{margin-top:0}
+ /* lista da direita em uma linha por ativo */
+ .oth .card{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto;align-items:center;padding:.4rem .8rem}
+ .oth .card .hd{grid-column:1;grid-row:1}
+ .oth .card .sub{display:none}
+ .oth .card .px{grid-column:2;grid-row:1}
+ .oth .card .mv{grid-column:3;grid-row:1;margin:0 0 0 .6rem;min-width:4.2rem}
+ .oth{margin-bottom:.8rem}
+ .radar{margin:-.2rem 0 .8rem}
+ .fc th,.fc td{padding:.22rem .7rem}
+ .news .list{min-height:6rem}
+}
+@media (min-width:1101px) and (min-height:640px) and (max-height:860px){
+ .fx .card .sub{display:none}
+ .fx .card .hd .st{display:inline-block}
+ .fc tbody tr:nth-child(3){display:none}
+ .radar .cp{padding:.45rem .8rem}
+ .radar .cp b{font-size:1rem}
+ .card .spw{min-height:1rem}
+ .card.cta svg{display:none}
+}
+@media (min-width:1101px) and (min-height:640px){
+ .idx .card .sub,.fx .card .sub{display:none}
+ .idx .card .hd .st,.fx .card .hd .st{display:inline-block}
+ .card.cta{gap:.5rem}.card.cta svg{width:1.8rem;height:1.8rem}.card.cta span{font-size:.95rem}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -316,6 +413,7 @@ body{background:radial-gradient(120% 60% at 70% -10%,#16201a 0%,var(--night) 55%
  </div>
 </header>
 <div class="tape tape-top" aria-hidden="true"><div class="tape-track" id="tape2"></div></div>
+<div class="alerts" id="alerts" role="status" aria-live="polite" hidden><span class="al-tag"><i></i><span data-t="alTag">Em destaque</span></span><div class="al-track" id="al-track"></div><div class="al-dots" id="al-dots" aria-hidden="true"></div></div>
 
 <main class="board">
  <section class="markets" aria-labelledby="l-fx">
@@ -323,10 +421,13 @@ body{background:radial-gradient(120% 60% at 70% -10%,#16201a 0%,var(--night) 55%
   <div class="fx" id="fx"></div>
   <h2 class="label" id="l-idx"><em data-t="idx" style="font-style:normal">Principais bolsas</em><span data-t="pts">em pontos</span></h2>
   <div class="idx" id="idx"></div>
+  <h2 class="label" id="l-re"><em data-t="re" style="font-style:normal">Imóveis e juros</em><span data-t="reSrc">Banco Central · B3</span></h2>
+  <div class="re" id="re"></div>
  </section>
  <section class="news" aria-labelledby="l-news">
   <h2 class="label" id="l-oth"><em data-t="grp3" style="font-style:normal">Commodities, cripto e juros</em></h2>
   <div class="oth" id="oth"></div>
+  <div class="radar" id="radar"></div>
   <h2 class="label" id="l-news"><em data-t="news" style="font-style:normal">Notícias do mercado</em></h2>
   <div class="tabs" role="group" aria-label="Filtro de notícias">
    <button type="button" data-f="all" aria-pressed="true" data-t="all">Todas</button>
@@ -358,16 +459,17 @@ body{background:radial-gradient(120% 60% at 70% -10%,#16201a 0%,var(--night) 55%
 <script>
 {
 const I = {
- pt:{cArea:'Área',cS:["Abr", "Máx", "Mín", "Fch", "Vol"],cO:"Abertura",cH:"Máxima",cL:"Mínima",cC:"Fechamento",cV:"Volume",cCandle:"Velas",cLine:"Linha",cMA:"Média 20",cPrev:"Fech. anterior",cOpen:"Ver gráfico",cClose:"Fechar",cLoad:"Carregando o gráfico…",cErr:"Não foi possível carregar o histórico agora.",cVar:"Variação no período",rg:["1D", "5D", "1M", "6M", "1A", "5A"],h24:'24 h',grp3:"Commodities, cripto e juros",btc:"Bitcoin",gold:"Ouro",brent:"Petróleo Brent",selic:"Taxa Selic",ipca:"IPCA",uBtc:"US$ por bitcoin",uGold:"US$ por onça",uBrent:"US$ por barril",uSelic:"meta, % ao ano",uIpca:"acumulado em 12 meses",pp:"p.p.",srcM:"Selic e IPCA: Banco Central do Brasil.",cta:"Imóveis e negócios conduzidos com discrição",title:'Indicadores de mercado',live:'Ao vivo',off:'Reconectando',upd:'Atualizado às',fs0:'Tela cheia',fs1:'Sair da tela cheia',back:'Voltar ao site',fx:'Moedas em reais',idx:'Principais bolsas',pts:'em pontos',news:'Notícias do mercado',all:'Todas',br:'Brasil',world:'Mundo',open:'Aberta',closed:'Fechada',usd:'Dólar',eur:'Euro',gbp:'Libra',noNews:'As notícias não carregaram agora. A página tenta de novo em instantes.',noData:'Cotações indisponíveis no momento. Tentando de novo.',src:'Cotações: Yahoo Finance, com atraso de até 15 minutos conforme a bolsa. Notícias: títulos e links originais de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, só de economia e mercados.',disc:'Informação de mercado, não é recomendação de investimento.',city:{sp:'São Paulo',ny:'Nova York',ldn:'Londres',fra:'Frankfurt',tky:'Tóquio'},clock:'Horário de Brasília',locale:'pt-BR'},
- en:{cArea:'Area',cS:["O", "H", "L", "C", "Vol"],cO:"Open",cH:"High",cL:"Low",cC:"Close",cV:"Volume",cCandle:"Candles",cLine:"Line",cMA:"MA 20",cPrev:"Prev. close",cOpen:"Open chart",cClose:"Close",cLoad:"Loading chart…",cErr:"The history could not be loaded right now.",cVar:"Change in period",rg:["1D", "5D", "1M", "6M", "1Y", "5Y"],h24:'24 h',grp3:"Commodities, crypto and rates",btc:"Bitcoin",gold:"Gold",brent:"Brent crude",selic:"Selic rate",ipca:"IPCA inflation",uBtc:"US$ per bitcoin",uGold:"US$ per ounce",uBrent:"US$ per barrel",uSelic:"target, % a year",uIpca:"last 12 months",pp:"pp",srcM:"Selic and IPCA: Central Bank of Brazil.",cta:"Discreet real estate and business dealings",title:'Market indicators',live:'Live',off:'Reconnecting',upd:'Updated at',fs0:'Full screen',fs1:'Exit full screen',back:'Back to site',fx:'Currencies in reais',idx:'Major stock indices',pts:'in points',news:'Market news',all:'All',br:'Brazil',world:'World',open:'Open',closed:'Closed',usd:'US dollar',eur:'Euro',gbp:'Pound',noNews:'News could not load right now. The page will try again shortly.',noData:'Quotes unavailable right now. Retrying.',src:'Quotes: Yahoo Finance, delayed up to 15 minutes depending on the exchange. News: original headlines and links from BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 and InfoMoney, economy and markets only.',disc:'Market information, not investment advice.',city:{sp:'São Paulo',ny:'New York',ldn:'London',fra:'Frankfurt',tky:'Tokyo'},clock:'Brasília time',locale:'en-GB'},
- es:{cArea:'Área',cS:["Ap", "Máx", "Mín", "Cie", "Vol"],cO:"Apertura",cH:"Máximo",cL:"Mínimo",cC:"Cierre",cV:"Volumen",cCandle:"Velas",cLine:"Línea",cMA:"Media 20",cPrev:"Cierre ant.",cOpen:"Ver gráfico",cClose:"Cerrar",cLoad:"Cargando el gráfico…",cErr:"No se pudo cargar el historial ahora.",cVar:"Variación en el período",rg:["1D", "5D", "1M", "6M", "1A", "5A"],h24:'24 h',grp3:"Materias primas, cripto y tasas",btc:"Bitcoin",gold:"Oro",brent:"Petróleo Brent",selic:"Tasa Selic",ipca:"IPCA",uBtc:"US$ por bitcoin",uGold:"US$ por onza",uBrent:"US$ por barril",uSelic:"meta, % anual",uIpca:"acumulado en 12 meses",pp:"p.p.",srcM:"Selic e IPCA: Banco Central de Brasil.",cta:"Inmuebles y negocios con discreción",title:'Indicadores de mercado',live:'En vivo',off:'Reconectando',upd:'Actualizado a las',fs0:'Pantalla completa',fs1:'Salir de pantalla completa',back:'Volver al sitio',fx:'Monedas en reales',idx:'Principales bolsas',pts:'en puntos',news:'Noticias del mercado',all:'Todas',br:'Brasil',world:'Mundo',open:'Abierta',closed:'Cerrada',usd:'Dólar',eur:'Euro',gbp:'Libra',noNews:'Las noticias no cargaron ahora. La página lo intentará de nuevo.',noData:'Cotizaciones no disponibles. Reintentando.',src:'Cotizaciones: Yahoo Finance, con retraso de hasta 15 minutos según la bolsa. Noticias: titulares y enlaces originales de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, solo economía y mercados.',disc:'Información de mercado, no es una recomendación de inversión.',city:{sp:'São Paulo',ny:'Nueva York',ldn:'Londres',fra:'Fráncfort',tky:'Tokio'},clock:'Hora de Brasilia',locale:'es-ES'},
- fr:{cArea:'Aire',cS:["O", "H", "B", "C", "Vol"],cO:"Ouverture",cH:"Plus haut",cL:"Plus bas",cC:"Clôture",cV:"Volume",cCandle:"Chandeliers",cLine:"Ligne",cMA:"MM 20",cPrev:"Clôture préc.",cOpen:"Voir le graphique",cClose:"Fermer",cLoad:"Chargement du graphique…",cErr:"Impossible de charger l’historique pour le moment.",cVar:"Variation sur la période",rg:["1J", "5J", "1M", "6M", "1A", "5A"],h24:'24 h',grp3:"Matières premières, crypto et taux",btc:"Bitcoin",gold:"Or",brent:"Pétrole Brent",selic:"Taux Selic",ipca:"Inflation IPCA",uBtc:"US$ par bitcoin",uGold:"US$ par once",uBrent:"US$ par baril",uSelic:"objectif, % par an",uIpca:"sur 12 mois",pp:"pt",srcM:"Selic et IPCA : Banque centrale du Brésil.",cta:"Immobilier et affaires en toute discrétion",title:'Indicateurs de marché',live:'En direct',off:'Reconnexion',upd:'Mis à jour à',fs0:'Plein écran',fs1:'Quitter le plein écran',back:'Retour au site',fx:'Devises en réaux',idx:'Principales bourses',pts:'en points',news:'Actualités des marchés',all:'Toutes',br:'Brésil',world:'Monde',open:'Ouverte',closed:'Fermée',usd:'Dollar',eur:'Euro',gbp:'Livre',noNews:'Les actualités ne se chargent pas pour le moment. Nouvel essai sous peu.',noData:'Cotations indisponibles. Nouvel essai.',src:'Cotations : Yahoo Finance, avec un délai pouvant aller jusqu’à 15 minutes selon la bourse. Actualités : titres et liens originaux de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 et InfoMoney, économie et marchés uniquement.',disc:'Information de marché, pas un conseil en investissement.',city:{sp:'São Paulo',ny:'New York',ldn:'Londres',fra:'Francfort',tky:'Tokyo'},clock:'Heure de Brasília',locale:'fr-FR'},
- it:{cArea:'Area',cS:["Ap", "Max", "Min", "Ch", "Vol"],cO:"Apertura",cH:"Massimo",cL:"Minimo",cC:"Chiusura",cV:"Volume",cCandle:"Candele",cLine:"Linea",cMA:"Media 20",cPrev:"Chiusura prec.",cOpen:"Apri grafico",cClose:"Chiudi",cLoad:"Caricamento del grafico…",cErr:"Impossibile caricare lo storico ora.",cVar:"Variazione nel periodo",rg:["1G", "5G", "1M", "6M", "1A", "5A"],h24:'24 h',grp3:"Materie prime, cripto e tassi",btc:"Bitcoin",gold:"Oro",brent:"Petrolio Brent",selic:"Tasso Selic",ipca:"Inflazione IPCA",uBtc:"US$ per bitcoin",uGold:"US$ per oncia",uBrent:"US$ per barile",uSelic:"obiettivo, % annuo",uIpca:"ultimi 12 mesi",pp:"p.p.",srcM:"Selic e IPCA: Banca centrale del Brasile.",cta:"Immobili e affari con discrezione",title:'Indicatori di mercato',live:'In diretta',off:'Riconnessione',upd:'Aggiornato alle',fs0:'Schermo intero',fs1:'Esci da schermo intero',back:'Torna al sito',fx:'Valute in reais',idx:'Principali borse',pts:'in punti',news:'Notizie di mercato',all:'Tutte',br:'Brasile',world:'Mondo',open:'Aperta',closed:'Chiusa',usd:'Dollaro',eur:'Euro',gbp:'Sterlina',noNews:'Le notizie non si caricano ora. La pagina riproverà a breve.',noData:'Quotazioni non disponibili. Nuovo tentativo.',src:'Quotazioni: Yahoo Finance, con ritardo fino a 15 minuti secondo la borsa. Notizie: titoli e link originali di BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, solo economia e mercati.',disc:'Informazione di mercato, non è una raccomandazione di investimento.',city:{sp:'San Paolo',ny:'New York',ldn:'Londra',fra:'Francoforte',tky:'Tokyo'},clock:'Ora di Brasília',locale:'it-IT'},
- de:{cArea:'Fläche',cS:["E", "H", "T", "S", "Vol"],cO:"Eröffnung",cH:"Hoch",cL:"Tief",cC:"Schluss",cV:"Volumen",cCandle:"Kerzen",cLine:"Linie",cMA:"GD 20",cPrev:"Vortag",cOpen:"Chart öffnen",cClose:"Schließen",cLoad:"Chart wird geladen…",cErr:"Der Verlauf konnte gerade nicht geladen werden.",cVar:"Veränderung im Zeitraum",rg:["1T", "5T", "1M", "6M", "1J", "5J"],h24:'24 Std.',grp3:"Rohstoffe, Krypto und Zinsen",btc:"Bitcoin",gold:"Gold",brent:"Brent-Öl",selic:"Selic-Leitzins",ipca:"Inflation IPCA",uBtc:"US$ je Bitcoin",uGold:"US$ je Unze",uBrent:"US$ je Barrel",uSelic:"Ziel, % pro Jahr",uIpca:"letzte 12 Monate",pp:"Pp.",srcM:"Selic und IPCA: Brasilianische Zentralbank.",cta:"Diskrete Immobilien- und Unternehmensgeschäfte",title:'Marktdaten',live:'Live',off:'Neue Verbindung',upd:'Aktualisiert um',fs0:'Vollbild',fs1:'Vollbild beenden',back:'Zur Website',fx:'Währungen in Real',idx:'Wichtige Börsenindizes',pts:'in Punkten',news:'Marktnachrichten',all:'Alle',br:'Brasilien',world:'Welt',open:'Geöffnet',closed:'Geschlossen',usd:'US-Dollar',eur:'Euro',gbp:'Pfund',noNews:'Nachrichten konnten gerade nicht geladen werden. Neuer Versuch in Kürze.',noData:'Kurse derzeit nicht verfügbar. Neuer Versuch.',src:'Kurse: Yahoo Finance, je nach Börse bis zu 15 Minuten verzögert. Nachrichten: Originaltitel und Links von BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 und InfoMoney, nur Wirtschaft und Märkte.',disc:'Marktinformation, keine Anlageberatung.',city:{sp:'São Paulo',ny:'New York',ldn:'London',fra:'Frankfurt',tky:'Tokio'},clock:'Uhrzeit Brasília',locale:'de-DE'},
- zh:{cArea:'面积',cS:["开", "高", "低", "收", "量"],cO:"开盘",cH:"最高",cL:"最低",cC:"收盘",cV:"成交量",cCandle:"K线",cLine:"折线",cMA:"20均线",cPrev:"前收盘",cOpen:"查看图表",cClose:"关闭",cLoad:"正在加载图表…",cErr:"暂时无法加载历史数据。",cVar:"区间涨跌",rg:["1日", "5日", "1月", "6月", "1年", "5年"],h24:'24小时',grp3:"大宗商品、加密货币与利率",btc:"比特币",gold:"黄金",brent:"布伦特原油",selic:"Selic 基准利率",ipca:"IPCA 通胀",uBtc:"美元/枚",uGold:"美元/盎司",uBrent:"美元/桶",uSelic:"目标利率，年化 %",uIpca:"近12个月",pp:"个百分点",srcM:"Selic 与 IPCA：巴西中央银行。",cta:"以审慎方式推进房地产与企业交易",title:'市场指标',live:'实时',off:'重新连接中',upd:'更新于',fs0:'全屏',fs1:'退出全屏',back:'返回网站',fx:'货币兑雷亚尔',idx:'主要股指',pts:'点',news:'市场新闻',all:'全部',br:'巴西',world:'全球',open:'交易中',closed:'已收盘',usd:'美元',eur:'欧元',gbp:'英镑',noNews:'新闻暂时无法加载，稍后将自动重试。',noData:'行情暂不可用，正在重试。',src:'行情：Yahoo Finance，视交易所延迟最多15分钟。新闻：BBC、《纽约时报》、《卫报》、CNBC、MarketWatch、Agência Brasil、g1 和 InfoMoney 的原始标题与链接，仅限经济与市场。',disc:'市场信息，不构成投资建议。',city:{sp:'圣保罗',ny:'纽约',ldn:'伦敦',fra:'法兰克福',tky:'东京'},clock:'巴西利亚时间',locale:'zh-CN'}
+ pt:{grp3:"Commodities, cripto e mercado global",re:"Imóveis e juros",reSrc:"Banco Central · B3",radar:"Expectativas",ust:"Treasury 10 anos",uUst:"juro do título dos EUA, % a.a.",vix:"VIX",uVix:"índice do medo, S&P 500",dxy:"DXY",uDxy:"dólar contra 6 moedas fortes",ifix:"IFIX",uIfix:"fundos imobiliários",cdi:"CDI",uCdi:"% ao ano",igpm:"IGP-M",uIgpm:"12 meses · aluguéis",incc:"INCC",uIncc:"12 meses · construção",real:"Juro real",uReal:"Selic acima da inflação esperada",copom:"Próximo Copom",focus:"Focus",focusSrc:"Boletim Focus, Banco Central",fSelic:"Selic fim de ano",fIpca:"IPCA no ano",fFx:"Dólar fim de ano",alTag:"Em destaque",lvToday:"Hoje",lvTomorrow:"Amanhã",lvIn:"Em {n} dias",lvNow:"Agora",evCopom1:"Começa a reunião do Copom · decisão da Selic {d}",evCopom2:"Copom anuncia a decisão da Selic, após as 18h30",evCopomSoon:"Reunião do Copom {d} · decisão da Selic no 2º dia",evAta:"Ata do Copom sai às 8h",evFed:"Fed decide os juros dos EUA às {h} (Brasília)",evFedSoon:"Fed decide os juros dos EUA {d}",evFocus:"Boletim Focus: novas projeções do mercado",mvUp:"{n} sobe {p}",mvDn:"{n} cai {p}",mvVix:"VIX em {v}: nervosismo elevado no mercado global",cArea:'Área',cS:["Abr", "Máx", "Mín", "Fch", "Vol"],cO:"Abertura",cH:"Máxima",cL:"Mínima",cC:"Fechamento",cV:"Volume",cCandle:"Velas",cLine:"Linha",cMA:"Média 20",cPrev:"Fech. anterior",cOpen:"Ver gráfico",cClose:"Fechar",cLoad:"Carregando o gráfico…",cErr:"Não foi possível carregar o histórico agora.",cVar:"Variação no período",rg:["1D", "5D", "1M", "6M", "1A", "5A"],h24:'24 h',btc:"Bitcoin",gold:"Ouro",brent:"Petróleo Brent",selic:"Taxa Selic",ipca:"IPCA",uBtc:"US$ por bitcoin",uGold:"US$ por onça",uBrent:"US$ por barril",uSelic:"meta, % ao ano",uIpca:"acumulado em 12 meses",pp:"p.p.",srcM:"Selic, CDI, IPCA, IGP-M, INCC, Boletim Focus e calendário do Copom: Banco Central do Brasil. Calendário do Fed: Federal Reserve.",cta:"Imóveis e negócios conduzidos com discrição",title:'Indicadores de mercado',live:'Ao vivo',off:'Reconectando',upd:'Atualizado às',fs0:'Tela cheia',fs1:'Sair da tela cheia',back:'Voltar ao site',fx:'Moedas em reais',idx:'Principais bolsas',pts:'em pontos',news:'Notícias do mercado',all:'Todas',br:'Brasil',world:'Mundo',open:'Aberta',closed:'Fechada',usd:'Dólar',eur:'Euro',gbp:'Libra',noNews:'As notícias não carregaram agora. A página tenta de novo em instantes.',noData:'Cotações indisponíveis no momento. Tentando de novo.',src:'Cotações: Yahoo Finance, com atraso de até 15 minutos conforme a bolsa. Notícias: títulos e links originais de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, só de economia e mercados.',disc:'Informação de mercado, não é recomendação de investimento.',city:{sp:'São Paulo',ny:'Nova York',ldn:'Londres',fra:'Frankfurt',tky:'Tóquio'},clock:'Horário de Brasília',locale:'pt-BR'},
+ en:{grp3:"Commodities, crypto and global markets",re:"Real estate and rates",reSrc:"Central Bank of Brazil · B3",radar:"Expectations",ust:"10-year Treasury",uUst:"US government bond yield, % p.a.",vix:"VIX",uVix:"fear index, S&P 500",dxy:"DXY",uDxy:"dollar vs 6 major currencies",ifix:"IFIX",uIfix:"Brazilian REITs index",cdi:"CDI",uCdi:"% per year",igpm:"IGP-M",uIgpm:"12 months · rents",incc:"INCC",uIncc:"12 months · construction",real:"Real rate",uReal:"Selic above expected inflation",copom:"Next Copom",focus:"Focus",focusSrc:"Focus survey, Central Bank of Brazil",fSelic:"Selic, year end",fIpca:"IPCA, full year",fFx:"Dollar, year end",alTag:"Highlights",lvToday:"Today",lvTomorrow:"Tomorrow",lvIn:"In {n} days",lvNow:"Now",evCopom1:"Copom meeting starts · Selic decision {d}",evCopom2:"Copom announces the Selic decision after 6:30 pm",evCopomSoon:"Copom meeting {d} · Selic decision on day 2",evAta:"Copom minutes out at 8 am",evFed:"Fed rate decision at {h} (Brasília time)",evFedSoon:"Fed rate decision {d}",evFocus:"Focus survey: new market forecasts",mvUp:"{n} up {p}",mvDn:"{n} down {p}",mvVix:"VIX at {v}: global markets on edge",cArea:'Area',cS:["O", "H", "L", "C", "Vol"],cO:"Open",cH:"High",cL:"Low",cC:"Close",cV:"Volume",cCandle:"Candles",cLine:"Line",cMA:"MA 20",cPrev:"Prev. close",cOpen:"Open chart",cClose:"Close",cLoad:"Loading chart…",cErr:"The history could not be loaded right now.",cVar:"Change in period",rg:["1D", "5D", "1M", "6M", "1Y", "5Y"],h24:'24 h',btc:"Bitcoin",gold:"Gold",brent:"Brent crude",selic:"Selic rate",ipca:"IPCA inflation",uBtc:"US$ per bitcoin",uGold:"US$ per ounce",uBrent:"US$ per barrel",uSelic:"target, % a year",uIpca:"last 12 months",pp:"pp",srcM:"Selic, CDI, IPCA, IGP-M, INCC, Focus survey and Copom calendar: Central Bank of Brazil. Fed calendar: Federal Reserve.",cta:"Discreet real estate and business dealings",title:'Market indicators',live:'Live',off:'Reconnecting',upd:'Updated at',fs0:'Full screen',fs1:'Exit full screen',back:'Back to site',fx:'Currencies in reais',idx:'Major stock indices',pts:'in points',news:'Market news',all:'All',br:'Brazil',world:'World',open:'Open',closed:'Closed',usd:'US dollar',eur:'Euro',gbp:'Pound',noNews:'News could not load right now. The page will try again shortly.',noData:'Quotes unavailable right now. Retrying.',src:'Quotes: Yahoo Finance, delayed up to 15 minutes depending on the exchange. News: original headlines and links from BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 and InfoMoney, economy and markets only.',disc:'Market information, not investment advice.',city:{sp:'São Paulo',ny:'New York',ldn:'London',fra:'Frankfurt',tky:'Tokyo'},clock:'Brasília time',locale:'en-GB'},
+ es:{grp3:"Materias primas, cripto y mercado global",re:"Inmuebles y tasas",reSrc:"Banco Central de Brasil · B3",radar:"Expectativas",ust:"Treasury a 10 años",uUst:"rendimiento del bono de EE. UU., % anual",vix:"VIX",uVix:"índice del miedo, S&P 500",dxy:"DXY",uDxy:"dólar frente a 6 monedas fuertes",ifix:"IFIX",uIfix:"fondos inmobiliarios",cdi:"CDI",uCdi:"% anual",igpm:"IGP-M",uIgpm:"12 meses · alquileres",incc:"INCC",uIncc:"12 meses · construcción",real:"Tasa real",uReal:"Selic por encima de la inflación esperada",copom:"Próximo Copom",focus:"Focus",focusSrc:"Boletín Focus, Banco Central de Brasil",fSelic:"Selic a fin de año",fIpca:"IPCA en el año",fFx:"Dólar a fin de año",alTag:"Destacado",lvToday:"Hoy",lvTomorrow:"Mañana",lvIn:"En {n} días",lvNow:"Ahora",evCopom1:"Comienza la reunión del Copom · decisión de la Selic {d}",evCopom2:"El Copom anuncia la decisión de la Selic después de las 18:30",evCopomSoon:"Reunión del Copom {d} · decisión de la Selic el 2.º día",evAta:"Acta del Copom a las 8:00",evFed:"La Fed decide las tasas de EE. UU. a las {h} (Brasilia)",evFedSoon:"La Fed decide las tasas de EE. UU. {d}",evFocus:"Boletín Focus: nuevas proyecciones del mercado",mvUp:"{n} sube {p}",mvDn:"{n} cae {p}",mvVix:"VIX en {v}: nerviosismo en el mercado global",cArea:'Área',cS:["Ap", "Máx", "Mín", "Cie", "Vol"],cO:"Apertura",cH:"Máximo",cL:"Mínimo",cC:"Cierre",cV:"Volumen",cCandle:"Velas",cLine:"Línea",cMA:"Media 20",cPrev:"Cierre ant.",cOpen:"Ver gráfico",cClose:"Cerrar",cLoad:"Cargando el gráfico…",cErr:"No se pudo cargar el historial ahora.",cVar:"Variación en el período",rg:["1D", "5D", "1M", "6M", "1A", "5A"],h24:'24 h',btc:"Bitcoin",gold:"Oro",brent:"Petróleo Brent",selic:"Tasa Selic",ipca:"IPCA",uBtc:"US$ por bitcoin",uGold:"US$ por onza",uBrent:"US$ por barril",uSelic:"meta, % anual",uIpca:"acumulado en 12 meses",pp:"p.p.",srcM:"Selic, CDI, IPCA, IGP-M, INCC, Boletín Focus y calendario del Copom: Banco Central de Brasil. Calendario de la Fed: Reserva Federal.",cta:"Inmuebles y negocios con discreción",title:'Indicadores de mercado',live:'En vivo',off:'Reconectando',upd:'Actualizado a las',fs0:'Pantalla completa',fs1:'Salir de pantalla completa',back:'Volver al sitio',fx:'Monedas en reales',idx:'Principales bolsas',pts:'en puntos',news:'Noticias del mercado',all:'Todas',br:'Brasil',world:'Mundo',open:'Abierta',closed:'Cerrada',usd:'Dólar',eur:'Euro',gbp:'Libra',noNews:'Las noticias no cargaron ahora. La página lo intentará de nuevo.',noData:'Cotizaciones no disponibles. Reintentando.',src:'Cotizaciones: Yahoo Finance, con retraso de hasta 15 minutos según la bolsa. Noticias: titulares y enlaces originales de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, solo economía y mercados.',disc:'Información de mercado, no es una recomendación de inversión.',city:{sp:'São Paulo',ny:'Nueva York',ldn:'Londres',fra:'Fráncfort',tky:'Tokio'},clock:'Hora de Brasilia',locale:'es-ES'},
+ fr:{grp3:"Matières premières, crypto et marchés mondiaux",re:"Immobilier et taux",reSrc:"Banque centrale du Brésil · B3",radar:"Anticipations",ust:"Treasury 10 ans",uUst:"rendement de l’obligation américaine, % par an",vix:"VIX",uVix:"indice de la peur, S&P 500",dxy:"DXY",uDxy:"dollar face à 6 grandes devises",ifix:"IFIX",uIfix:"fonds immobiliers brésiliens",cdi:"CDI",uCdi:"% par an",igpm:"IGP-M",uIgpm:"12 mois · loyers",incc:"INCC",uIncc:"12 mois · construction",real:"Taux réel",uReal:"Selic au-dessus de l’inflation attendue",copom:"Prochain Copom",focus:"Focus",focusSrc:"Enquête Focus, Banque centrale du Brésil",fSelic:"Selic fin d’année",fIpca:"IPCA sur l’année",fFx:"Dollar fin d’année",alTag:"À la une",lvToday:"Aujourd’hui",lvTomorrow:"Demain",lvIn:"Dans {n} jours",lvNow:"Maintenant",evCopom1:"Début de la réunion du Copom · décision sur la Selic {d}",evCopom2:"Le Copom annonce sa décision sur la Selic après 18 h 30",evCopomSoon:"Réunion du Copom {d} · décision sur la Selic le 2e jour",evAta:"Compte rendu du Copom à 8 h",evFed:"La Fed décide des taux américains à {h} (heure de Brasília)",evFedSoon:"La Fed décide des taux américains {d}",evFocus:"Enquête Focus : nouvelles prévisions du marché",mvUp:"{n} en hausse de {p}",mvDn:"{n} en baisse de {p}",mvVix:"VIX à {v} : nervosité sur les marchés mondiaux",cArea:'Aire',cS:["O", "H", "B", "C", "Vol"],cO:"Ouverture",cH:"Plus haut",cL:"Plus bas",cC:"Clôture",cV:"Volume",cCandle:"Chandeliers",cLine:"Ligne",cMA:"MM 20",cPrev:"Clôture préc.",cOpen:"Voir le graphique",cClose:"Fermer",cLoad:"Chargement du graphique…",cErr:"Impossible de charger l’historique pour le moment.",cVar:"Variation sur la période",rg:["1J", "5J", "1M", "6M", "1A", "5A"],h24:'24 h',btc:"Bitcoin",gold:"Or",brent:"Pétrole Brent",selic:"Taux Selic",ipca:"Inflation IPCA",uBtc:"US$ par bitcoin",uGold:"US$ par once",uBrent:"US$ par baril",uSelic:"objectif, % par an",uIpca:"sur 12 mois",pp:"pt",srcM:"Selic, CDI, IPCA, IGP-M, INCC, enquête Focus et calendrier du Copom : Banque centrale du Brésil. Calendrier de la Fed : Réserve fédérale.",cta:"Immobilier et affaires en toute discrétion",title:'Indicateurs de marché',live:'En direct',off:'Reconnexion',upd:'Mis à jour à',fs0:'Plein écran',fs1:'Quitter le plein écran',back:'Retour au site',fx:'Devises en réaux',idx:'Principales bourses',pts:'en points',news:'Actualités des marchés',all:'Toutes',br:'Brésil',world:'Monde',open:'Ouverte',closed:'Fermée',usd:'Dollar',eur:'Euro',gbp:'Livre',noNews:'Les actualités ne se chargent pas pour le moment. Nouvel essai sous peu.',noData:'Cotations indisponibles. Nouvel essai.',src:'Cotations : Yahoo Finance, avec un délai pouvant aller jusqu’à 15 minutes selon la bourse. Actualités : titres et liens originaux de BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 et InfoMoney, économie et marchés uniquement.',disc:'Information de marché, pas un conseil en investissement.',city:{sp:'São Paulo',ny:'New York',ldn:'Londres',fra:'Francfort',tky:'Tokyo'},clock:'Heure de Brasília',locale:'fr-FR'},
+ it:{grp3:"Materie prime, cripto e mercati globali",re:"Immobili e tassi",reSrc:"Banca centrale del Brasile · B3",radar:"Aspettative",ust:"Treasury a 10 anni",uUst:"rendimento del titolo USA, % annuo",vix:"VIX",uVix:"indice della paura, S&P 500",dxy:"DXY",uDxy:"dollaro contro 6 valute forti",ifix:"IFIX",uIfix:"fondi immobiliari brasiliani",cdi:"CDI",uCdi:"% annuo",igpm:"IGP-M",uIgpm:"12 mesi · affitti",incc:"INCC",uIncc:"12 mesi · costruzioni",real:"Tasso reale",uReal:"Selic sopra l’inflazione attesa",copom:"Prossimo Copom",focus:"Focus",focusSrc:"Bollettino Focus, Banca centrale del Brasile",fSelic:"Selic a fine anno",fIpca:"IPCA nell’anno",fFx:"Dollaro a fine anno",alTag:"In evidenza",lvToday:"Oggi",lvTomorrow:"Domani",lvIn:"Tra {n} giorni",lvNow:"Ora",evCopom1:"Inizia la riunione del Copom · decisione sulla Selic {d}",evCopom2:"Il Copom annuncia la decisione sulla Selic dopo le 18:30",evCopomSoon:"Riunione del Copom {d} · decisione sulla Selic il 2° giorno",evAta:"Verbale del Copom alle 8:00",evFed:"La Fed decide i tassi USA alle {h} (ora di Brasília)",evFedSoon:"La Fed decide i tassi USA {d}",evFocus:"Bollettino Focus: nuove previsioni del mercato",mvUp:"{n} sale del {p}",mvDn:"{n} scende del {p}",mvVix:"VIX a {v}: nervosismo sui mercati globali",cArea:'Area',cS:["Ap", "Max", "Min", "Ch", "Vol"],cO:"Apertura",cH:"Massimo",cL:"Minimo",cC:"Chiusura",cV:"Volume",cCandle:"Candele",cLine:"Linea",cMA:"Media 20",cPrev:"Chiusura prec.",cOpen:"Apri grafico",cClose:"Chiudi",cLoad:"Caricamento del grafico…",cErr:"Impossibile caricare lo storico ora.",cVar:"Variazione nel periodo",rg:["1G", "5G", "1M", "6M", "1A", "5A"],h24:'24 h',btc:"Bitcoin",gold:"Oro",brent:"Petrolio Brent",selic:"Tasso Selic",ipca:"Inflazione IPCA",uBtc:"US$ per bitcoin",uGold:"US$ per oncia",uBrent:"US$ per barile",uSelic:"obiettivo, % annuo",uIpca:"ultimi 12 mesi",pp:"p.p.",srcM:"Selic, CDI, IPCA, IGP-M, INCC, Bollettino Focus e calendario del Copom: Banca centrale del Brasile. Calendario della Fed: Federal Reserve.",cta:"Immobili e affari con discrezione",title:'Indicatori di mercato',live:'In diretta',off:'Riconnessione',upd:'Aggiornato alle',fs0:'Schermo intero',fs1:'Esci da schermo intero',back:'Torna al sito',fx:'Valute in reais',idx:'Principali borse',pts:'in punti',news:'Notizie di mercato',all:'Tutte',br:'Brasile',world:'Mondo',open:'Aperta',closed:'Chiusa',usd:'Dollaro',eur:'Euro',gbp:'Sterlina',noNews:'Le notizie non si caricano ora. La pagina riproverà a breve.',noData:'Quotazioni non disponibili. Nuovo tentativo.',src:'Quotazioni: Yahoo Finance, con ritardo fino a 15 minuti secondo la borsa. Notizie: titoli e link originali di BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 e InfoMoney, solo economia e mercati.',disc:'Informazione di mercato, non è una raccomandazione di investimento.',city:{sp:'San Paolo',ny:'New York',ldn:'Londra',fra:'Francoforte',tky:'Tokyo'},clock:'Ora di Brasília',locale:'it-IT'},
+ de:{grp3:"Rohstoffe, Krypto und Weltmärkte",re:"Immobilien und Zinsen",reSrc:"Brasilianische Zentralbank · B3",radar:"Erwartungen",ust:"US-Staatsanleihe 10 J.",uUst:"Rendite, % p. a.",vix:"VIX",uVix:"Angstindex, S&P 500",dxy:"DXY",uDxy:"Dollar gegen 6 Leitwährungen",ifix:"IFIX",uIfix:"brasilianische Immobilienfonds",cdi:"CDI",uCdi:"% pro Jahr",igpm:"IGP-M",uIgpm:"12 Monate · Mieten",incc:"INCC",uIncc:"12 Monate · Baukosten",real:"Realzins",uReal:"Selic über der erwarteten Inflation",copom:"Nächstes Copom",focus:"Focus",focusSrc:"Focus-Umfrage, Brasilianische Zentralbank",fSelic:"Selic Jahresende",fIpca:"IPCA im Jahr",fFx:"Dollar Jahresende",alTag:"Im Fokus",lvToday:"Heute",lvTomorrow:"Morgen",lvIn:"In {n} Tagen",lvNow:"Jetzt",evCopom1:"Copom-Sitzung beginnt · Selic-Entscheid {d}",evCopom2:"Copom verkündet den Selic-Entscheid nach 18:30 Uhr",evCopomSoon:"Copom-Sitzung {d} · Selic-Entscheid am 2. Tag",evAta:"Copom-Protokoll um 8 Uhr",evFed:"Fed-Zinsentscheid um {h} (Brasília)",evFedSoon:"Fed-Zinsentscheid {d}",evFocus:"Focus-Umfrage: neue Marktprognosen",mvUp:"{n} steigt um {p}",mvDn:"{n} fällt um {p}",mvVix:"VIX bei {v}: Nervosität an den Weltmärkten",cArea:'Fläche',cS:["E", "H", "T", "S", "Vol"],cO:"Eröffnung",cH:"Hoch",cL:"Tief",cC:"Schluss",cV:"Volumen",cCandle:"Kerzen",cLine:"Linie",cMA:"GD 20",cPrev:"Vortag",cOpen:"Chart öffnen",cClose:"Schließen",cLoad:"Chart wird geladen…",cErr:"Der Verlauf konnte gerade nicht geladen werden.",cVar:"Veränderung im Zeitraum",rg:["1T", "5T", "1M", "6M", "1J", "5J"],h24:'24 Std.',btc:"Bitcoin",gold:"Gold",brent:"Brent-Öl",selic:"Selic-Leitzins",ipca:"Inflation IPCA",uBtc:"US$ je Bitcoin",uGold:"US$ je Unze",uBrent:"US$ je Barrel",uSelic:"Ziel, % pro Jahr",uIpca:"letzte 12 Monate",pp:"Pp.",srcM:"Selic, CDI, IPCA, IGP-M, INCC, Focus-Umfrage und Copom-Kalender: Brasilianische Zentralbank. Fed-Kalender: Federal Reserve.",cta:"Diskrete Immobilien- und Unternehmensgeschäfte",title:'Marktdaten',live:'Live',off:'Neue Verbindung',upd:'Aktualisiert um',fs0:'Vollbild',fs1:'Vollbild beenden',back:'Zur Website',fx:'Währungen in Real',idx:'Wichtige Börsenindizes',pts:'in Punkten',news:'Marktnachrichten',all:'Alle',br:'Brasilien',world:'Welt',open:'Geöffnet',closed:'Geschlossen',usd:'US-Dollar',eur:'Euro',gbp:'Pfund',noNews:'Nachrichten konnten gerade nicht geladen werden. Neuer Versuch in Kürze.',noData:'Kurse derzeit nicht verfügbar. Neuer Versuch.',src:'Kurse: Yahoo Finance, je nach Börse bis zu 15 Minuten verzögert. Nachrichten: Originaltitel und Links von BBC, The New York Times, The Guardian, CNBC, MarketWatch, Agência Brasil, g1 und InfoMoney, nur Wirtschaft und Märkte.',disc:'Marktinformation, keine Anlageberatung.',city:{sp:'São Paulo',ny:'New York',ldn:'London',fra:'Frankfurt',tky:'Tokio'},clock:'Uhrzeit Brasília',locale:'de-DE'},
+ zh:{grp3:"大宗商品、加密货币与全球市场",re:"房地产与利率",reSrc:"巴西中央银行 · B3",radar:"市场预期",ust:"美国10年期国债",uUst:"美国国债收益率，年化 %",vix:"VIX",uVix:"恐慌指数，标普500",dxy:"美元指数",uDxy:"美元兑6种主要货币",ifix:"IFIX",uIfix:"巴西房地产基金指数",cdi:"CDI",uCdi:"年化 %",igpm:"IGP-M",uIgpm:"12个月 · 租金调整",incc:"INCC",uIncc:"12个月 · 建筑成本",real:"实际利率",uReal:"Selic 高于预期通胀的部分",copom:"下次 Copom 会议",focus:"Focus",focusSrc:"Focus 调查，巴西中央银行",fSelic:"年末 Selic",fIpca:"全年 IPCA",fFx:"年末美元",alTag:"重点",lvToday:"今天",lvTomorrow:"明天",lvIn:"{n} 天后",lvNow:"现在",evCopom1:"Copom 会议开始 · Selic 决议于{d}公布",evCopom2:"Copom 将于 18:30 后公布 Selic 决议",evCopomSoon:"Copom 会议 {d} · 第二天公布 Selic 决议",evAta:"Copom 会议纪要 8:00 发布",evFed:"美联储 {h}（巴西利亚时间）公布利率决议",evFedSoon:"美联储 {d} 公布利率决议",evFocus:"Focus 调查：市场最新预测",mvUp:"{n} 上涨 {p}",mvDn:"{n} 下跌 {p}",mvVix:"VIX 升至 {v}：全球市场情绪紧张",cArea:'面积',cS:["开", "高", "低", "收", "量"],cO:"开盘",cH:"最高",cL:"最低",cC:"收盘",cV:"成交量",cCandle:"K线",cLine:"折线",cMA:"20均线",cPrev:"前收盘",cOpen:"查看图表",cClose:"关闭",cLoad:"正在加载图表…",cErr:"暂时无法加载历史数据。",cVar:"区间涨跌",rg:["1日", "5日", "1月", "6月", "1年", "5年"],h24:'24小时',btc:"比特币",gold:"黄金",brent:"布伦特原油",selic:"Selic 基准利率",ipca:"IPCA 通胀",uBtc:"美元/枚",uGold:"美元/盎司",uBrent:"美元/桶",uSelic:"目标利率，年化 %",uIpca:"近12个月",pp:"个百分点",srcM:"Selic、CDI、IPCA、IGP-M、INCC、Focus 调查与 Copom 日程：巴西中央银行。美联储日程：Federal Reserve。",cta:"以审慎方式推进房地产与企业交易",title:'市场指标',live:'实时',off:'重新连接中',upd:'更新于',fs0:'全屏',fs1:'退出全屏',back:'返回网站',fx:'货币兑雷亚尔',idx:'主要股指',pts:'点',news:'市场新闻',all:'全部',br:'巴西',world:'全球',open:'交易中',closed:'已收盘',usd:'美元',eur:'欧元',gbp:'英镑',noNews:'新闻暂时无法加载，稍后将自动重试。',noData:'行情暂不可用，正在重试。',src:'行情：Yahoo Finance，视交易所延迟最多15分钟。新闻：BBC、《纽约时报》、《卫报》、CNBC、MarketWatch、Agência Brasil、g1 和 InfoMoney 的原始标题与链接，仅限经济与市场。',disc:'市场信息，不构成投资建议。',city:{sp:'圣保罗',ny:'纽约',ldn:'伦敦',fra:'法兰克福',tky:'东京'},clock:'巴西利亚时间',locale:'zh-CN'}
 };
-const META = {'BTC-USD':['btc','uBtc'],'GC=F':['gold','uGold'],'BZ=F':['brent','uBrent'],'SELIC':['selic','uSelic'],'IPCA12':['ipca','uIpca'],'BRL=X':['usd','US$ 1'],'EURBRL=X':['eur','€ 1'],'GBPBRL=X':['gbp','£ 1'],'^BVSP':['sp'],'^GSPC':['ny'],'^IXIC':['ny'],'^DJI':['ny'],'^FTSE':['ldn'],'^GDAXI':['fra'],'^N225':['tky']};
-const ORDER_FX = ['BRL=X','EURBRL=X','GBPBRL=X'], ORDER_IDX = ['^BVSP','^GSPC','^IXIC','^DJI','^FTSE','^GDAXI','^N225'], ORDER_OTH = ['BTC-USD','GC=F','BZ=F','SELIC','IPCA12'];
+const META = {'BTC-USD':['btc','uBtc'],'GC=F':['gold','uGold'],'BZ=F':['brent','uBrent'],'SELIC':['selic','uSelic'],'IPCA12':['ipca','uIpca'],'BRL=X':['usd','US$ 1'],'EURBRL=X':['eur','€ 1'],'GBPBRL=X':['gbp','£ 1'],'^BVSP':['sp'],'^GSPC':['ny'],'^IXIC':['ny'],'^DJI':['ny'],'^FTSE':['ldn'],'^GDAXI':['fra'],'^N225':['tky'],'^TNX':['ust','uUst'],'^VIX':['vix','uVix'],'DX-Y.NYB':['dxy','uDxy'],'IFIX.SA':['ifix','uIfix'],'CDI':['cdi','uCdi'],'IGPM12':['igpm','uIgpm'],'INCC12':['incc','uIncc']};
+const ORDER_FX = ['BRL=X','EURBRL=X','GBPBRL=X'], ORDER_IDX = ['^BVSP','^GSPC','^IXIC','^DJI','^FTSE','^GDAXI','^N225'], ORDER_OTH = ['BTC-USD','GC=F','BZ=F','^TNX','^VIX','DX-Y.NYB'], ORDER_RE = ['SELIC','CDI','REAL','IPCA12','IGPM12','INCC12','IFIX.SA'];
+let focusData = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -375,11 +477,12 @@ let L = 'pt', T = I.pt, quotes = {}, news = [], filter = 'all', lastQ = 0, hl = 
 try { const q = new URLSearchParams(location.search).get('lang'); if (I[q]) L = q; } catch (_) {}
 
 const num = (v, d) => Number(v).toLocaleString(T.locale, { minimumFractionDigits: d, maximumFractionDigits: d });
-const dec = it => it.kind === 'fx' ? 4 : it.kind === 'macro' ? 2 : (it.price >= 10000 ? 0 : 2);
+const dec = it => it.kind === 'fx' ? 4 : (it.kind === 'macro' || it.kind === 'rate' || it.kind === 'gauge') ? 2 : (it.price >= 10000 ? 0 : 2);
 const pre = it => it.kind === 'fx' ? 'R$ ' : (it.kind === 'crypto' || it.kind === 'commodity') ? 'US$ ' : '';
-const post = it => it.kind === 'macro' ? '%' : '';
+const post = it => it.kind === 'macro' || it.kind === 'rate' ? '%' : '';
 const label = it => it.kind === 'index' ? it.name : T[META[it.id][0]];
-const refDate = it => { if (!it.date) return ''; const [d, m, y] = it.date.split('/'); return it.id === 'IPCA12' ? new Date(+y, +m - 1, 1).toLocaleDateString(T.locale, { month: 'short', year: 'numeric' }) : new Date(+y, +m - 1, +d).toLocaleDateString(T.locale, { day: '2-digit', month: '2-digit', year: 'numeric' }); };
+const MONTHLY = new Set(['IPCA12', 'IGPM12', 'INCC12']);
+const refDate = it => { if (!it.date) return ''; const [d, m, y] = it.date.split('/'); return MONTHLY.has(it.id) ? new Date(+y, +m - 1, 1).toLocaleDateString(T.locale, { month: 'short', year: 'numeric' }) : new Date(+y, +m - 1, +d).toLocaleDateString(T.locale, { day: '2-digit', month: '2-digit', year: 'numeric' }); };
 const fmtCh = c => c == null ? '—' : (c > 0 ? '▲ ' : c < 0 ? '▼ ' : '') + num(Math.abs(c), 2) + '%';
 const cls = c => c == null || Math.abs(c) < .005 ? 'flat' : c > 0 ? 'up' : 'down';
 const hm = (t, sec) => new Date(t).toLocaleTimeString(T.locale, { hour: '2-digit', minute: '2-digit', second: sec ? '2-digit' : undefined, timeZone: 'America/Sao_Paulo' });
@@ -409,11 +512,11 @@ function spark(it) {
   const up = (it.change ?? (vals[vals.length - 1] - vals[0])) >= 0, g = up ? 'gUp' : 'gDn', col = up ? 'var(--up)' : 'var(--down)';
   return `<div class="spw"><svg class="sp" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">${it.prev ? `<line x1="0" x2="100" y1="${Y(it.prev).toFixed(2)}" y2="${Y(it.prev).toFixed(2)}"/>` : ''}<path class="a" d="${d}L${last[0].toFixed(2)},32L0,32Z" fill="url(#${g})"/><path class="l" d="${d}" stroke="${col}"/></svg><i class="dot ${up ? 'u' : 'd'}" style="left:${last[0]}%;top:${(last[1] / 32 * 100).toFixed(2)}%"></i></div>`;
 }
-const TICK = {'BRL=X':'USD/BRL','EURBRL=X':'EUR/BRL','GBPBRL=X':'GBP/BRL','^BVSP':'IBOV','^GSPC':'SPX','^IXIC':'IXIC','^DJI':'DJI','^FTSE':'UKX','^GDAXI':'DAX','^N225':'NI225','BTC-USD':'BTC/USD','GC=F':'XAU/USD','BZ=F':'BRENT','SELIC':'SELIC','IPCA12':'IPCA'};
+const TICK = {'BRL=X':'USD/BRL','EURBRL=X':'EUR/BRL','GBPBRL=X':'GBP/BRL','^BVSP':'IBOV','^GSPC':'SPX','^IXIC':'IXIC','^DJI':'DJI','^FTSE':'UKX','^GDAXI':'DAX','^N225':'NI225','BTC-USD':'BTC/USD','GC=F':'XAU/USD','BZ=F':'BRENT','SELIC':'SELIC','IPCA12':'IPCA','^TNX':'US10Y','^VIX':'VIX','DX-Y.NYB':'DXY','IFIX.SA':'IFIX','CDI':'CDI','IGPM12':'IGP-M','INCC12':'INCC'};
 const absCh = it => it.prev && it.kind !== 'macro' ? (it.price - it.prev >= 0 ? '+' : '−') + num(Math.abs(it.price - it.prev), it.id === 'BTC-USD' ? 0 : dec(it)) : '';
 function card(id, it) {
   const m = META[id] || [];
-  if (!it) return `<article class="card skel" data-id="${esc(id)}"><div class="hd"><span class="tk">${esc(TICK[id] || id)}</span><span class="nm">${esc(T[m[0]] || id)}</span></div><span class="px">0000</span><div class="mv"><span class="ch">0,00%</span></div></article>`;
+  if (!it) return `<article class="card skel" data-id="${esc(id)}"><div class="hd"><span class="tk">${esc(TICK[id] || id)}</span><span class="nm">${esc(T[m[0]] || id)}</span></div><div class="pv"><span class="px">0000</span><div class="mv"><span class="ch">0,00%</span></div></div></article>`;
   const name = label(it);
   let sub = '', ch = '', chc = 'flat';
   if (it.kind === 'fx') sub = `${m[1]} = R$`;
@@ -425,14 +528,97 @@ function card(id, it) {
   const openLabel = it.kind === 'fx' ? T.h24 : T.open;
   const st = it.state && it.kind !== 'crypto' ? `<b class="st ${it.state === 'open' ? 'open' : ''}">${it.state === 'open' ? openLabel : T.closed}</b>` : '';
   const px = pre(it) + num(it.price, it.id === 'BTC-USD' ? 0 : dec(it)) + post(it);
-  return `<article class="card ${it.kind}" data-id="${esc(id)}" tabindex="0" role="button" aria-label="${esc(name)} ${esc(px)} ${esc(ch)}"><div class="hd"><span class="tk">${esc(TICK[id] || id)}</span><span class="nm">${esc(name)}</span>${st.replace('class="st', 'class="st hst')}</div><span class="sub"><span>${sub}</span>${st}</span><span class="px">${esc(px)}</span><div class="mv"><span class="ch ${chc}">${esc(ch)}</span><span class="ab">${esc(absCh(it))}</span></div>${spark(it)}<span class="open-hint" aria-hidden="true">${esc(T.cOpen)} ↗</span></article>`;
+  return `<article class="card ${it.kind}" data-id="${esc(id)}" tabindex="0" role="button" aria-label="${esc(name)} ${esc(px)} ${esc(ch)}"><div class="hd"><span class="tk">${esc(TICK[id] || id)}</span><span class="nm">${esc(name)}</span>${st.replace('class="st', 'class="st hst')}</div><span class="sub"><span>${sub}</span>${st}</span><div class="pv"><span class="px">${esc(px)}</span><div class="mv"><span class="ch ${chc}">${esc(ch)}</span><span class="ab">${esc(absCh(it))}</span></div></div>${spark(it)}<span class="open-hint" aria-hidden="true">${esc(T.cOpen)} ↗</span></article>`;
 }
+
+/* ---------- Imóveis e juros ---------- */
+const realRate = () => { const s = quotes.SELIC?.price, e = focusData?.ipca12; return s != null && e != null ? ((1 + s / 100) / (1 + e / 100) - 1) * 100 : null; };
+function tile(id) {
+  if (id === 'REAL') {
+    const v = realRate(); if (v == null) return '';
+    return `<article class="card tile real" title="${esc(T.uReal)}"><div class="hd"><span class="tk">${esc(T.real)}</span></div><span class="px">${esc(num(v, 2))}%</span><span class="sub">${esc(T.uReal)}</span></article>`;
+  }
+  const it = quotes[id], m = META[id] || [];
+  if (!it) return Object.keys(quotes).length ? '' : `<article class="card tile skel"><div class="hd"><span class="tk">${esc(TICK[id] || id)}</span></div><span class="px">00,00</span></article>`;
+  const px = pre(it) + num(it.price, decOf(id)) + post(it);
+  let ch, c;
+  if (it.kind === 'macro') { ch = it.delta ? (it.delta > 0 ? '▲ ' : '▼ ') + num(Math.abs(it.delta), 2) + ' ' + T.pp : '='; c = it.delta > 0 ? 'up' : it.delta < 0 ? 'down' : 'flat'; }
+  else { ch = fmtCh(it.change); c = cls(it.change); }
+  const sub = (T[m[1]] || '') + (it.date ? ' · ' + refDate(it) : '');
+  return `<article class="card tile ${it.kind}" data-id="${esc(id)}" tabindex="0" role="button" aria-label="${esc(label(it))} ${esc(px)}"><div class="hd"><span class="tk">${esc(TICK[id] || id)}</span><span class="ch ${c}">${esc(ch)}</span></div><span class="px">${esc(px)}</span><span class="sub">${esc(sub)}</span></article>`;
+}
+
+/* ---------- agenda oficial (Banco Central e Federal Reserve) ---------- */
+const COPOM_CAL = [['2026-12-08','2026-12-09'],['2027-01-26','2027-01-27'],['2027-03-16','2027-03-17'],['2027-04-27','2027-04-28'],['2027-06-15','2027-06-16'],['2027-08-03','2027-08-04'],['2027-09-21','2027-09-22'],['2027-10-26','2027-10-27'],['2027-12-07','2027-12-08']];
+const FED_CAL = ['2026-12-09','2027-01-27','2027-03-17','2027-04-28','2027-06-09','2027-07-28','2027-09-15','2027-11-17'];
+const todayBR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+const dayDiff = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
+const addDays = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const fmtD = (d, o) => new Date(d + 'T12:00:00Z').toLocaleDateString(T.locale, { timeZone: 'UTC', ...o });
+const fedHour = d => { for (const h of [18, 19]) { const x = new Date(`${d}T${h}:00:00Z`); if (x.toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hour12: false }) === '14') return x.toLocaleTimeString(T.locale, { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }); } return '16:00'; };
+const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? '');
+function nextCopom() { const t = todayBR(); return COPOM_CAL.find(([, d2]) => d2 >= t) || null; }
+function events() {
+  const t = todayBR(), out = [], hourBR = +new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: 'numeric', hour12: false });
+  const lv = n => n === 0 ? ['today', T.lvToday] : n === 1 ? ['tomorrow', T.lvTomorrow] : ['soon', fill(T.lvIn, { n })];
+  const cp = nextCopom();
+  if (cp) {
+    const [d1, d2] = cp, n1 = dayDiff(t, d1), n2 = dayDiff(t, d2), wd = fmtD(d2, { weekday: 'long', day: 'numeric', month: 'short' });
+    if (n2 === 0) out.push({ lvl: 'today', tag: T.lvToday, txt: T.evCopom2, w: 10 });
+    else if (n1 === 0) out.push({ lvl: 'today', tag: T.lvToday, txt: fill(T.evCopom1, { d: T.lvTomorrow.toLowerCase() }), w: 9 });
+    else if (n1 <= 7) { const [l, tag] = lv(n1); out.push({ lvl: l, tag, txt: fill(T.evCopomSoon, { d: fmtD(d1, { day: 'numeric' }) + '–' + fmtD(d2, { day: 'numeric', month: 'short' }) }), w: 7 - n1 / 10 }); }
+    else out.push({ lvl: 'later', tag: fill(T.lvIn, { n: n1 }), txt: fill(T.evCopomSoon, { d: fmtD(d1, { day: 'numeric' }) + '–' + fmtD(d2, { day: 'numeric', month: 'short' }) }), w: 1 });
+  }
+  for (const [, d2] of COPOM_CAL) { const n = dayDiff(t, addDays(d2, 6)); if (n === 0 || n === 1) { const [l, tag] = lv(n); out.push({ lvl: l, tag, txt: T.evAta, w: n ? 5 : 8 }); } }
+  for (const d of FED_CAL) { const n = dayDiff(t, d); if (n >= 0 && n <= 7) { const [l, tag] = lv(n); out.push({ lvl: l, tag, txt: n === 0 ? fill(T.evFed, { h: fedHour(d) }) : fill(T.evFedSoon, { d: fmtD(d, { weekday: 'long', day: 'numeric', month: 'short' }) }), w: n === 0 ? 9 : 6 - n / 10 }); } }
+  if (new Date(t + 'T12:00:00Z').getUTCDay() === 1 && hourBR < 14) out.push({ lvl: 'today', tag: T.lvToday, txt: T.evFocus, w: 3 });
+  // Movimentos fortes do dia, calculados com as cotações reais
+  const LIM = { fx: 1, index: 2, crypto: 5, commodity: 3, gauge: 2 };
+  for (const id of [...ORDER_FX, ...ORDER_IDX, ...ORDER_OTH, 'IFIX.SA']) {
+    const it = quotes[id]; if (!it || it.change == null || id === '^VIX' || it.kind === 'rate') continue;
+    const lim = LIM[it.kind] ?? 2; if (Math.abs(it.change) < lim) continue;
+    out.push({ lvl: 'move', tag: T.lvNow, dir: it.change > 0 ? 'up' : 'down', txt: fill(it.change > 0 ? T.mvUp : T.mvDn, { n: label(it), p: num(Math.abs(it.change), 2) + '%' }), w: Math.min(8.9, 8 + Math.abs(it.change) / lim / 10) });
+  }
+  const vix = quotes['^VIX']; if (vix && vix.price >= 25) out.push({ lvl: 'move', tag: T.lvNow, dir: 'down', txt: fill(T.mvVix, { v: num(vix.price, 1) }), w: 8.5 });
+  return out.sort((a, b) => b.w - a.w).slice(0, 6);
+}
+let alIdx = 0, alList = [], alTimer = null;
+function renderAlerts() {
+  alList = events(); const box = $('#alerts');
+  box.hidden = !alList.length; if (!alList.length) return;
+  box.classList.toggle('hot', alList.some(e => e.lvl === 'today' || e.lvl === 'move'));
+  $('#al-track').innerHTML = alList.map((e, i) => `<p class="al ${e.lvl} ${e.dir || ''}${i === alIdx % alList.length ? ' on' : ''}"><b>${esc(e.tag)}</b><span>${esc(e.txt)}</span></p>`).join('');
+  $('#al-dots').innerHTML = alList.length > 1 ? alList.map((_, i) => `<i class="${i === alIdx % alList.length ? 'on' : ''}"></i>`).join('') : '';
+  if (!alTimer && alList.length > 1) alTimer = setInterval(() => { alIdx++; const ps = document.querySelectorAll('#al-track .al'), ds = document.querySelectorAll('#al-dots i'); ps.forEach((p, i) => p.classList.toggle('on', i === alIdx % ps.length)); ds.forEach((d, i) => d.classList.toggle('on', i === alIdx % ds.length)); }, 6000);
+}
+
+/* ---------- painel de expectativas ---------- */
+function renderRadar() {
+  const el = $('#radar'), cp = nextCopom(), f = focusData; let h = '';
+  if (cp) {
+    const [d1, d2] = cp, n = dayDiff(todayBR(), d1), n2 = dayDiff(todayBR(), d2);
+    const when = n2 === 0 || n === 0 ? T.lvToday : n === 1 ? T.lvTomorrow : fill(T.lvIn, { n });
+    h += `<div class="cp${n <= 1 ? ' hot' : ''}"><span class="k">${esc(T.copom)}</span><b>${esc(fmtD(d1, { day: 'numeric' }) + '–' + fmtD(d2, { day: 'numeric', month: 'short' }))}</b><span class="when">${esc(when)}</span></div>`;
+  }
+  if (f && f.years) {
+    const [y1, y2] = f.years.map(String), cell = (o, y, fx) => o?.[y] == null ? '—' : fx ? 'R$ ' + num(o[y], 2) : num(o[y], 2) + '%';
+    h += `<table class="fc"><thead><tr><th>${esc(T.focus)}</th><th>${y1}</th><th>${y2}</th></tr></thead><tbody>
+      <tr><td>${esc(T.fSelic)}</td><td>${cell(f.selic, y1)}</td><td>${cell(f.selic, y2)}</td></tr>
+      <tr><td>${esc(T.fIpca)}</td><td>${cell(f.ipca, y1)}</td><td>${cell(f.ipca, y2)}</td></tr>
+      <tr><td>${esc(T.fFx)}</td><td>${cell(f.fx, y1, 1)}</td><td>${cell(f.fx, y2, 1)}</td></tr></tbody></table>`;
+  }
+  el.innerHTML = h; el.hidden = !h;
+  if (f?.date) el.title = T.focusSrc + ' · ' + fmtD(f.date, { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
 function renderQuotes(prev) {
   $('#fx').innerHTML = ORDER_FX.map(id => card(id, quotes[id])).join('');
-  $('#oth').innerHTML = ORDER_OTH.map(id => card(id, quotes[id])).join('');
+  $('#oth').innerHTML = ORDER_OTH.filter(id => quotes[id] || !Object.keys(quotes).length).map(id => card(id, quotes[id])).join('');
+  $('#re').innerHTML = ORDER_RE.map(tile).join('');
+  renderRadar(); renderAlerts();
   $('#idx').innerHTML = ORDER_IDX.map(id => card(id, quotes[id])).join('') + `<a class="card cta" href="https://wa.me/5548996000549" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="9" width="46" height="46" fill="none" stroke="#d2bb8f"/><path d="M19 20h26v6h-2l-1-4h-7v20l4 1v2H25v-2l4-1V22h-7l-1 4h-2z" fill="#d2bb8f"/></svg><span>${esc(T.cta)}</span><b>WhatsApp ↗</b></a>`;
   if (prev) for (const id in quotes) { const a = prev[id], b = quotes[id]; if (a && b && a.price !== b.price) { const el = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`); if (el) { el.classList.add(b.price > a.price ? 'flash-up' : 'flash-down'); setTimeout(() => el.classList.remove('flash-up', 'flash-down'), 1400); } } }
-  const items = [...ORDER_FX, ...ORDER_IDX, ...ORDER_OTH].map(id => quotes[id]).filter(Boolean);
+  const items = [...ORDER_FX, ...ORDER_IDX, ...ORDER_RE, ...ORDER_OTH].map(id => quotes[id]).filter(Boolean);
   const one = items.map(it => `<span><b>${esc(label(it))}</b>${esc(pre(it) + num(it.price, it.id === 'BTC-USD' ? 0 : dec(it)) + post(it))}${it.kind === 'macro' ? '' : `<em class="${cls(it.change)}" style="font-style:normal">${fmtCh(it.change)}</em>`}</span>`).join('');
   $('#tape').innerHTML = one + one; $('#tape2').innerHTML = one + one;
 }
@@ -460,7 +646,7 @@ async function loadQuotes() {
   try {
     const r = await fetch(new URL('/api/quotes', location.origin), { cache: 'no-store' }); if (!r.ok) throw 0;
     const j = await r.json(), prev = { ...quotes }; quotes = {};
-    j.items.forEach(it => quotes[it.id] = it); lastQ = Date.now(); renderQuotes(Object.keys(prev).length ? prev : null); if (cdlg.open) paintHead();
+    j.items.forEach(it => quotes[it.id] = it); focusData = j.focus || focusData; lastQ = Date.now(); renderQuotes(Object.keys(prev).length ? prev : null); if (cdlg.open) paintHead();
   } catch (_) { if (!Object.keys(quotes).length) $('#fx').insertAdjacentHTML('afterend', ''); }
   setStatus();
 }
@@ -499,10 +685,10 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
 $('#lang').addEventListener('change', e => { L = e.target.value; try { const u = new URL(location); if (L === 'pt') u.searchParams.delete('lang'); else u.searchParams.set('lang', L); history.replaceState(null, '', u); } catch (_) {} applyLang(); });
 
 /* ---------- gráfico detalhado (motor: TradingView Lightweight Charts) ---------- */
-const RANGES = ['1d', '5d', '1mo', '6mo', '1y', '5y'], ORDER_ALL = () => [...ORDER_FX, ...ORDER_IDX, ...ORDER_OTH];
+const RANGES = ['1d', '5d', '1mo', '6mo', '1y', '5y'], ORDER_ALL = () => [...ORDER_FX, ...ORDER_IDX, ...ORDER_RE.filter(i => i !== 'REAL'), ...ORDER_OTH];
 const cdlg = $('#cdlg'), cbox = $('#cd-chart');
 let cur = null, curRange = '1d', mode = 'candle', showMA = true, cdata = null, ccache = {}, chart = null, sMain = null, sVol = null, sMA = null, lwcP = null;
-const isMacro = id => id === 'SELIC' || id === 'IPCA12';
+const isMacro = id => ['SELIC', 'IPCA12', 'CDI', 'IGPM12', 'INCC12'].includes(id);
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const BRT = -3 * 3600; // horário de Brasília no eixo do tempo
 const decOf = id => { const it = quotes[id]; return id === 'BTC-USD' ? 0 : isMacro(id) ? 2 : it ? dec(it) : 2; };

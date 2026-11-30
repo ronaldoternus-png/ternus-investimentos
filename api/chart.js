@@ -1,7 +1,8 @@
 // Histórico para o gráfico detalhado da página de indicadores.
-// Só aceita os indicadores do painel. Fontes: Yahoo Finance e Banco Central do Brasil (Selic e IPCA).
-const YAHOO = new Set(['BRL=X', 'EURBRL=X', 'GBPBRL=X', '^BVSP', '^GSPC', '^IXIC', '^DJI', '^FTSE', '^GDAXI', '^N225', 'BTC-USD', 'GC=F', 'BZ=F']);
-const BCB = { SELIC: 432, IPCA12: 13522 };
+// Só aceita os indicadores do painel. Fontes: Yahoo Finance e Banco Central do Brasil (Selic, IPCA, CDI, IGP-M, INCC).
+const YAHOO = new Set(['BRL=X', 'EURBRL=X', 'GBPBRL=X', '^BVSP', '^GSPC', '^IXIC', '^DJI', '^FTSE', '^GDAXI', '^N225', 'BTC-USD', 'GC=F', 'BZ=F', '^TNX', '^VIX', 'DX-Y.NYB', 'IFIX.SA']);
+const BCB = { SELIC: 432, IPCA12: 13522, CDI: 4389, IGPM12: 189, INCC12: 192 };
+const ROLL = new Set(['IGPM12', 'INCC12']); // séries mensais: mostramos o acumulado de 12 meses
 const RANGES = { '1d': ['1d', '5m', 60], '5d': ['5d', '30m', 300], '1mo': ['1mo', '1d', 900], '6mo': ['6mo', '1d', 1800], '1y': ['1y', '1d', 3600], '5y': ['5y', '1wk', 3600] };
 const DAYS = { '1d': 30, '5d': 30, '1mo': 62, '6mo': 190, '1y': 370, '5y': 1830 };
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; TernusInvestimentos/1.0)', 'Accept': 'application/json' };
@@ -27,10 +28,12 @@ module.exports = async (req, res) => {
   try {
     let out;
     if (BCB[s]) {
-      const from = new Date(Date.now() - DAYS[r] * 864e5);
-      const j = await getJSON(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${BCB[s]}/dados?formato=json&dataInicial=${br(from)}&dataFinal=${br(new Date())}`);
-      const pts = j.map(d => { const [dd, mm, yy] = d.data.split('/'); const v = Number(String(d.valor).replace(',', '.')); return [Date.UTC(+yy, +mm - 1, +dd, 12), v, v, v, v, null]; }).filter(p => isFinite(p[1]) && p[0] <= Date.now());
-      out = { s, r, prev: null, points: thin(pts), monthly: s === 'IPCA12' };
+      const from = new Date(Date.now() - DAYS[r] * 864e5), start = ROLL.has(s) ? new Date(from.getTime() - 400 * 864e5) : from;
+      const j = await getJSON(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${BCB[s]}/dados?formato=json&dataInicial=${br(start)}&dataFinal=${br(new Date())}`);
+      let raw = j.map(d => { const [dd, mm, yy] = d.data.split('/'); return [Date.UTC(+yy, +mm - 1, +dd, 12), Number(String(d.valor).replace(',', '.'))]; }).filter(p => isFinite(p[1]) && p[0] <= Date.now());
+      if (ROLL.has(s)) raw = raw.map((p, i) => i < 11 ? null : [p[0], +((raw.slice(i - 11, i + 1).reduce((a, q) => a * (1 + q[1] / 100), 1) - 1) * 100).toFixed(2)]).filter(p => p && p[0] >= from.getTime());
+      const pts = raw.map(([t, v]) => [t, v, v, v, v, null]);
+      out = { s, r, prev: null, points: thin(pts), monthly: s === 'IPCA12' || ROLL.has(s) };
     } else {
       const [range, interval] = RANGES[r];
       let j;

@@ -232,9 +232,12 @@ body{background:radial-gradient(120% 60% at 70% -10%,#16201a 0%,var(--night) 55%
 .list .meta b{font-size:.62rem}
 .list h3{font:500 .9rem/1.38 var(--sans);letter-spacing:-.005em}
 .list li.hl{background:#d2bb8f0f;box-shadow:inset 2px 0 var(--gold)}
-.tape{background:#080c0a}
-.tape span{font-size:.8rem;font-weight:500}
+.tape{background:#080c0a;padding:.85rem 0}
+.tape span{font-size:1.08rem;font-weight:500;padding:0 2rem;gap:.7rem;letter-spacing:-.005em}
 .tape span b{font-weight:600;color:var(--mist)}
+.tape-top{padding:.8rem 0}
+.tape-top span{font-size:1.08rem}
+@media (max-width:760px){.tape span,.tape-top span{font-size:.92rem;padding:0 1.4rem}.tape,.tape-top{padding:.65rem 0}}
 @media (min-width:1101px) and (min-height:640px){
  .card{padding:.75rem .9rem .65rem}
  .card .px{font-size:clamp(1.35rem,min(2vw,4svh),2.4rem)}

@@ -1,6 +1,6 @@
 // Histórico para o gráfico detalhado da página de indicadores.
 // Só aceita os indicadores do painel. Fontes: Yahoo Finance e Banco Central do Brasil (Selic, IPCA, CDI, IGP-M, INCC).
-const YAHOO = new Set(['BRL=X', 'EURBRL=X', 'GBPBRL=X', '^BVSP', '^GSPC', '^IXIC', '^DJI', '^FTSE', '^GDAXI', '^N225', 'BTC-USD', 'GC=F', 'BZ=F', '^TNX', '^VIX', 'DX-Y.NYB', 'IFIX.SA']);
+const YAHOO = new Set(['BRL=X', 'EURBRL=X', 'GBPBRL=X', '^BVSP', '^GSPC', '^IXIC', '^DJI', '^FTSE', '^GDAXI', '^N225', 'BTC-USD', 'GC=F', 'BZ=F', '^TNX', '^VIX', 'DX-Y.NYB', 'IFIX.SA', 'ZS=F', 'ZC=F', 'ZW=F', 'KC=F', 'SB=F', 'CT=F', 'LE=F']);
 const BCB = { SELIC: 432, IPCA12: 13522, CDI: 4389, IGPM12: 189, INCC12: 192 };
 const ROLL = new Set(['IGPM12', 'INCC12']); // séries mensais: mostramos o acumulado de 12 meses
 const RANGES = { '1d': ['1d', '5m', 60], '5d': ['5d', '30m', 300], '1mo': ['1mo', '1d', 900], '6mo': ['6mo', '1d', 1800], '1y': ['1y', '1d', 3600], '5y': ['5y', '1wk', 3600] };

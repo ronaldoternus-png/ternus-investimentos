@@ -39,8 +39,15 @@ const INTL = [
   ['ZS=F', 'sojaCbot', '¢/bu', 60 / 27.2155, 'sc'], ['ZC=F', 'milhoCbot', '¢/bu', 60 / 25.4012, 'sc'], ['ZW=F', 'trigoCbot', '¢/bu', 60 / 27.2155, 'sc'],
   ['KC=F', 'cafeNy', '¢/lb', 132.277, 'sc'], ['SB=F', 'acucarNy', '¢/lb', 110.231, 'sc50'], ['CT=F', 'algodaoNy', '¢/lb', 33.0693, '@'], ['LE=F', 'boiCme', '¢/lb', 33.0693, '@']
 ];
+const YH = { 'User-Agent': 'Mozilla/5.0 (compatible; TernusInvestimentos/1.0)', 'Accept': 'application/json' };
+async function yget(url) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
+  try { const r = await fetch(url, { signal: ctl.signal, headers: YH }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); }
+}
 async function yahoo(sym) {
-  const j = await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1d&interval=15m`);
+  let j, err;
+  for (const host of ['query1', 'query2']) { try { j = await yget(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1d&interval=15m`); break; } catch (e) { err = e; } }
+  if (!j) throw err;
   const x = j.chart.result[0], m = x.meta, ts = x.timestamp || [], c = x.indicators?.quote?.[0]?.close || [];
   const spark = ts.map((t, i) => [t * 1000, c[i]]).filter(p => typeof p[1] === 'number').map(p => [p[0], +p[1].toFixed(4)]);
   const prev = m.chartPreviousClose ?? m.previousClose ?? null, price = m.regularMarketPrice;
@@ -58,20 +65,10 @@ async function intl([sym, key, unit, factor, per], usd) {
 /* ---------- Previsão do tempo: CPTEC/INPE (via BrasilAPI) ---------- */
 // Códigos de cidade do CPTEC, buscados por nome na primeira chamada e guardados em memória.
 const CITIES = [
-  ['Sorriso', 'MT'], ['Rio Verde', 'GO'], ['Luís Eduardo Magalhães', 'BA'], ['Uberaba', 'MG'], ['Cascavel', 'PR'], ['Passo Fundo', 'RS'], ['Turvo', 'SC']
+  ['Sorriso', 'MT', 5251], ['Rio Verde', 'GO', 4420], ['Dourados', 'MS', 1840], ['Barreiras', 'BA', 781], ['Uberaba', 'MG', 5516], ['Cascavel', 'PR', 1387], ['Passo Fundo', 'RS', 3825], ['Turvo', 'SC', 5502]
 ];
-const codeCache = {};
-const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-async function cityCode(name, uf) {
-  const k = name + uf; if (codeCache[k]) return codeCache[k];
-  const list = await get(`https://brasilapi.com.br/api/cptec/v1/cidade/${encodeURIComponent(name)}`, 6000);
-  const hit = (list || []).find(c => c.estado === uf && norm(c.nome) === norm(name)) || (list || []).find(c => c.estado === uf);
-  if (!hit) throw new Error('cidade');
-  return (codeCache[k] = hit.id);
-}
-async function weather([name, uf]) {
+async function weather([name, uf, id]) {
   try {
-    const id = await cityCode(name, uf);
     const j = await get(`https://brasilapi.com.br/api/cptec/v1/clima/previsao/${id}/6`, 7000);
     return { city: name, uf, days: (j.clima || []).map(d => ({ date: d.data, cond: d.condicao, desc: d.condicao_desc, min: d.min, max: d.max })) };
   } catch (e) { return { city: name, uf, days: [] }; }
@@ -82,9 +79,7 @@ const FEEDS = [
   ['Globo Rural', 'https://globorural.globo.com/rss/globorural'],
   ['g1 Agro', 'https://g1.globo.com/rss/g1/economia/agronegocios/'],
   ['Canal Rural', 'https://www.canalrural.com.br/feed/'],
-  ['Embrapa', 'https://www.embrapa.br/busca-de-noticias/-/asset_publisher/ExibeNoticias/rss'],
-  ['Agência Brasil', 'https://agenciabrasil.ebc.com.br/rss/economia/feed.xml'],
-  ['Reuters', 'https://www.reutersagency.com/feed/?best-topics=commodities&post_type=best']
+  ['Agência Brasil', 'https://agenciabrasil.ebc.com.br/rss/economia/feed.xml']
 ];
 const AGRO = /\b(agro|safra|soja|milho|trigo|caf[eé]|boi|arroba|pecu[aá]ri|gado|frigor|carne|leite|a[cç][uú]car|etanol|algod[aã]o|fertiliz|lavoura|plantio|colheit|conab|embrapa|cepea|exporta[cç][aã]o de|chuva|seca|clima|el ni[nñ]o|la ni[nñ]a|rural|produtor|agric|agropecu|fazend|gr[aã]os?|frango|su[ií]n|cana|cooperativ|commodit)/i;
 const clean = s => (s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#039;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
@@ -94,7 +89,7 @@ async function feed([source, url]) {
     const xml = await get(url, 7000, 'xml');
     const items = xml.split(/<item[\s>]/i).slice(1).map(x => ({ source, title: tag(x, 'title'), link: tag(x, 'link') || (x.match(/<guid[^>]*>([^<]+)/i) || [])[1], date: Date.parse(tag(x, 'pubDate') || tag(x, 'dc:date')) || null }))
       .filter(i => i.title && i.link && /^https?:/.test(i.link));
-    const generalist = source === 'Agência Brasil' || source === 'Reuters';
+    const generalist = source === 'Agência Brasil';
     return { source, ok: true, items: items.filter(i => !generalist || AGRO.test(i.title)).slice(0, 8) };
   } catch (e) { return { source, ok: false, items: [] }; }
 }

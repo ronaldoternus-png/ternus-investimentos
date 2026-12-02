@@ -1,0 +1,7 @@
+{
+  "name": "ternus-investimentos",
+  "private": true,
+  "dependencies": {
+    "@vercel/blob": "^1.1.1"
+  }
+}

@@ -37,7 +37,8 @@ async function b3([code, key, unit]) {
 // fator: quantas unidades de cotação cabem na unidade brasileira (saca/arroba)
 const INTL = [
   ['ZS=F', 'sojaCbot', '¢/bu', 60 / 27.2155, 'sc'], ['ZC=F', 'milhoCbot', '¢/bu', 60 / 25.4012, 'sc'], ['ZW=F', 'trigoCbot', '¢/bu', 60 / 27.2155, 'sc'],
-  ['KC=F', 'cafeNy', '¢/lb', 132.277, 'sc'], ['SB=F', 'acucarNy', '¢/lb', 110.231, 'sc50'], ['CT=F', 'algodaoNy', '¢/lb', 33.0693, '@'], ['LE=F', 'boiCme', '¢/lb', 33.0693, '@']
+  ['ZR=F', 'arrozCbot', 'US$/cwt', 100 * 50 / 45.3592, 'sc50'], ['KC=F', 'cafeNy', '¢/lb', 132.277, 'sc'], ['SB=F', 'acucarNy', '¢/lb', 110.231, 'sc50'],
+  ['CT=F', 'algodaoNy', '¢/lb', 33.0693, '@'], ['LE=F', 'boiCme', '¢/lb', 33.0693, '@'], ['GF=F', 'bezerroCme', '¢/lb', 33.0693, '@'], ['HE=F', 'suinoCme', '¢/lb', 2.20462, 'kg']
 ];
 const YH = { 'User-Agent': 'Mozilla/5.0 (compatible; TernusInvestimentos/1.0)', 'Accept': 'application/json' };
 async function yget(url) {
@@ -58,7 +59,7 @@ async function intl([sym, key, unit, factor, per], usd) {
   try {
     const y = await yahoo(sym);
     const brl = usd ? (y.price / 100) * factor * usd : null;
-    return { id: sym, key, unit, per, src: sym === 'LE=F' ? 'CME' : sym.startsWith('Z') ? 'CBOT' : 'ICE', ...y, brl: brl ? +brl.toFixed(2) : null };
+    return { id: sym, key, unit, per, src: ['LE=F', 'GF=F', 'HE=F'].includes(sym) ? 'CME' : sym.startsWith('Z') ? 'CBOT' : 'ICE', ...y, brl: brl ? +brl.toFixed(2) : null };
   } catch (e) { return null; }
 }
 

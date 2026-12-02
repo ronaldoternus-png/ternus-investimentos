@@ -965,7 +965,7 @@ const AG_INTL = ['ZS=F','ZC=F','ZW=F','KC=F','SB=F','CT=F','LE=F'], AG_PER = { s
 Object.assign(META, { 'ZS=F':['sojaCbot','uCbot'], 'ZC=F':['milhoCbot','uCbot'], 'ZW=F':['trigoCbot','uCbot'], 'KC=F':['cafeNy','uIce'], 'SB=F':['acucarNy','uIce'], 'CT=F':['algodaoNy','uIce'], 'LE=F':['boiCme','uCme'] });
 Object.assign(TICK, { 'ZS=F':'ZS', 'ZC=F':'ZC', 'ZW=F':'ZW', 'KC=F':'KC', 'SB=F':'SB', 'CT=F':'CT', 'LE=F':'LE' });
 let agro = null, view = 'mkt', agTimer = null;
-const MON = c => { const m = /([FGHJKMNQUVXZ])(\d\d)$/.exec(c || ''); if (!m) return c || ''; const i = 'FGHJKMNQUVXZ'.indexOf(m[1]); return new Date(Date.UTC(2000 + +m[2], i, 15)).toLocaleDateString(T.locale, { month: 'short', year: '2-digit', timeZone: 'UTC' }); };
+const MON = c => { const m = /([FGHJKMNQUVXZ])(\d\d)$/.exec(c || ''); if (!m) return c || ''; const i = 'FGHJKMNQUVXZ'.indexOf(m[1]); return new Date(Date.UTC(2000 + +m[2], i, 15)).toLocaleDateString(T.locale, { month: 'short', timeZone: 'UTC' }).replace('.', '') + '/' + m[2]; };
 const WI = {
   sun: '<svg class="wi" viewBox="0 0 24 24"><g class="s"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>',
   part: '<svg class="wi" viewBox="0 0 24 24"><g class="s"><circle cx="8.5" cy="8.5" r="3.2"/><path d="M8.5 2.5v1.5M2.5 8.5H4M4.3 4.3l1 1M12.7 4.3l-1 1"/></g><path class="k" d="M8 19h9.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.3A2.9 2.9 0 0 0 8 19z"/></svg>',
@@ -979,7 +979,7 @@ function agCard(x) {
   const px = (usdQ ? 'US$ ' : 'R$ ') + num(x.price, 2), per = x.unit.endsWith('/@') ? T.per_at : x.unit.endsWith('m³') ? T.per_m3 : T.per_sc;
   const brl = usdQ && agro?.usd ? fill(T.approx, { v: 'R$ ' + num(x.price * agro.usd, 2) }) : '';
   const pill = chg == null ? `<span class="ch flat">${esc(T.noTrade)}</span>` : `<span class="ch ${cls(chg)}">${esc(fmtCh(chg))}</span>`;
-  return `<article class="card agc" title="${esc(name + ' · ' + x.contract)}"><div class="hd"><span class="tk">${esc(x.contract.slice(0, 3))}</span><span class="nm">${esc(name)}</span></div><span class="sub"><span>${esc(per + ' · ' + T.ctr + ' ' + MON(x.contract))}</span></span><div class="pv"><span class="px">${esc(px)}</span><div class="mv">${pill}<span class="ab">${esc(brl)}</span></div></div></article>`;
+  return `<article class="card agc" title="${esc(name + ' · ' + x.contract)}"><div class="hd"><span class="tk">${esc(x.contract.slice(0, 3))}</span><span class="nm">${esc(name)}</span></div><span class="sub" title="${esc(T.ctr + ' ' + x.contract)}"><span>${esc(per + ' · ' + MON(x.contract))}</span></span><div class="pv"><span class="px">${esc(px)}</span><div class="mv">${pill}<span class="ab">${esc(brl)}</span></div></div></article>`;
 }
 function agIntlCard(x) {
   const it = quotes[x.id] = { id: x.id, kind: 'agri', name: x.key, price: x.price, prev: x.prev, change: x.change, spark: x.spark, state: x.state };

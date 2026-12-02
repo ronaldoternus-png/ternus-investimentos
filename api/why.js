@@ -25,9 +25,10 @@ module.exports = async (req, res) => {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const xml = await r.text(), seen = new Set();
     const items = xml.split(/<item>/i).slice(1).map(x => {
-      const source = tag(x, 'source'); let title = tag(x, 'title');
-      if (source && title.endsWith(' - ' + source)) title = title.slice(0, -(source.length + 3));
-      return { title, source: source.split(' - ')[0].trim(), link: tag(x, 'link'), date: Date.parse(tag(x, 'pubDate')) || null };
+      const full = tag(x, 'source'); let title = tag(x, 'title');
+      if (full && title.endsWith(' - ' + full)) title = title.slice(0, -(full.length + 3));
+      const source = full.split(' - ')[0].trim();
+      return { title, source, link: tag(x, 'link'), date: Date.parse(tag(x, 'pubDate')) || null };
     }).filter(i => i.title && i.link && OK.test(i.source) && (!i.date || i.date > Date.now() - 2 * 864e5))
       .filter(i => { const k = i.title.toLowerCase().slice(0, 50); if (seen.has(k)) return false; seen.add(k); return true; })
       .sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, 8);

@@ -35,15 +35,27 @@ module.exports = async (req, res) => {
       const pts = raw.map(([t, v]) => [t, v, v, v, v, null]);
       out = { s, r, prev: null, points: thin(pts), monthly: s === 'IPCA12' || ROLL.has(s) };
     } else {
+      const load = async (range, interval) => {
+        let j;
+        for (const host of ['query1', 'query2']) { try { j = await getJSON(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=${range}&interval=${interval}`); break; } catch (e) {} }
+        const x = j.chart.result[0], m = x.meta, ts = x.timestamp || [], q = x.indicators?.quote?.[0] || {};
+        const f = v => typeof v === 'number' ? +v.toFixed(4) : null;
+        // Cada vela: [tempo ms, abertura, máxima, mínima, fechamento, volume]
+        const pts = ts.map((t, i) => [t * 1000, f(q.open?.[i]), f(q.high?.[i]), f(q.low?.[i]), f(q.close?.[i]), q.volume?.[i] || null])
+          .filter(p => p[4] != null).map(p => [p[0], p[1] ?? p[4], p[2] ?? Math.max(p[1] ?? p[4], p[4]), p[3] ?? Math.min(p[1] ?? p[4], p[4]), p[4], p[5]]);
+        return { m, pts };
+      };
       const [range, interval] = RANGES[r];
-      let j;
-      for (const host of ['query1', 'query2']) { try { j = await getJSON(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=${range}&interval=${interval}`); break; } catch (e) {} }
-      const x = j.chart.result[0], m = x.meta, ts = x.timestamp || [], q = x.indicators?.quote?.[0] || {};
-      const f = v => typeof v === 'number' ? +v.toFixed(4) : null;
-      // Cada vela: [tempo ms, abertura, máxima, mínima, fechamento, volume]
-      const pts = ts.map((t, i) => [t * 1000, f(q.open?.[i]), f(q.high?.[i]), f(q.low?.[i]), f(q.close?.[i]), q.volume?.[i] || null])
-        .filter(p => p[4] != null).map(p => [p[0], p[1] ?? p[4], p[2] ?? Math.max(p[1] ?? p[4], p[4]), p[3] ?? Math.min(p[1] ?? p[4], p[4]), p[4], p[5]]);
-      out = { s, r, prev: r === '1d' ? (m.chartPreviousClose ?? m.previousClose ?? null) : null, last: m.regularMarketPrice ?? null, points: thin(pts), volume: pts.some(p => p[5]) };
+      let { m, pts } = await load(range, interval), session = 'today', prev = r === '1d' ? (m.chartPreviousClose ?? m.previousClose ?? null) : null;
+      // Mercado ainda sem negócios hoje: mostra o último pregão completo, em vez de erro.
+      if (r === '1d' && pts.length < 2) {
+        const alt = await load('5d', '15m'), off = (alt.m.gmtoffset || 0) * 1000, day = p => Math.floor((p[0] + off) / 864e5);
+        if (alt.pts.length) {
+          const last = day(alt.pts[alt.pts.length - 1]), before = alt.pts.filter(p => day(p) < last);
+          pts = alt.pts.filter(p => day(p) === last); prev = before.length ? before[before.length - 1][4] : null; m = alt.m; session = 'last';
+        }
+      }
+      out = { s, r, prev, session, last: m.regularMarketPrice ?? null, points: thin(pts), volume: pts.some(p => p[5]) };
     }
     if (!out.points.length) throw new Error('sem dados');
     res.setHeader('Cache-Control', `s-maxage=${RANGES[r][2]}, stale-while-revalidate=${RANGES[r][2] * 4}`);

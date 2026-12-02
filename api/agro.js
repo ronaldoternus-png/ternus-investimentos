@@ -95,12 +95,31 @@ async function feed([source, url]) {
   } catch (e) { return { source, ok: false, items: [] }; }
 }
 
+/* ---------- histórico próprio dos contratos da B3 (Vercel Blob) ---------- */
+const BLOB_BASE = 'https://d8nupqpd8ixmz8af.public.blob.vercel-storage.com/agro-hist/';
+const prevBizDay = d => { const x = new Date(d + 'T12:00:00Z'); do { x.setUTCDate(x.getUTCDate() - 1); } while ([0, 6].includes(x.getUTCDay())); return x.toISOString().slice(0, 10); };
+async function readHist(code) {
+  try { const r = await fetch(BLOB_BASE + code + '.json?t=' + Math.floor(Date.now() / 3e5)); if (!r.ok) return {}; return (await r.json()).days || {}; } catch (e) { return {}; }
+}
+async function saveHist(b3s) {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return;
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }), day = prevBizDay(today);
+  const { put } = await import('@vercel/blob');
+  await Promise.all(b3s.filter(x => x && x.prev).map(async x => {
+    const code = x.id.slice(3), days = await readHist(code);
+    if (days[day]) return; // já gravado: no máximo uma gravação por dia
+    days[day] = [x.prev, x.contract];
+    await put('agro-hist/' + code + '.json', JSON.stringify({ code, days }), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 60 }).catch(() => {});
+  }));
+}
+
 module.exports = async (req, res) => {
   const fx = await yahoo('BRL=X').catch(() => null);
   const usd = fx?.price || null;
   const [b3s, ints, wx, news] = await Promise.all([
     Promise.all(B3.map(b3)), Promise.all(INTL.map(i => intl(i, usd))), Promise.all(CITIES.map(weather)), Promise.all(FEEDS.map(feed))
   ]);
+  await saveHist(b3s).catch(() => {});
   const week = Date.now() - 7 * 864e5, seen = new Set();
   const items = news.flatMap(f => f.items).filter(i => !i.date || i.date > week).sort((a, b) => (b.date || 0) - (a.date || 0))
     .filter(i => { const k = i.title.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 30);

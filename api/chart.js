@@ -22,12 +22,42 @@ const thin = (pts, max = 240) => {
   return out;
 };
 const br = d => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+const B3CODES = new Set(['BGI', 'CCM', 'SJC', 'ICF', 'ETH']);
+const BLOB_BASE = 'https://d8nupqpd8ixmz8af.public.blob.vercel-storage.com/agro-hist/';
+const bcbSeries = async (code, from) => {
+  const j = await getJSON(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${code}/dados?formato=json&dataInicial=${br(from)}&dataFinal=${br(new Date())}`);
+  return j.map(d => { const [dd, mm, yy] = d.data.split('/'); return [Date.UTC(+yy, +mm - 1, +dd, 12), Number(String(d.valor).replace(',', '.'))]; }).filter(p => isFinite(p[1]) && p[0] <= Date.now());
+};
 module.exports = async (req, res) => {
-  const s = String(req.query.s || ''), r = String(req.query.r || '1d');
-  if (!RANGES[r] || (!YAHOO.has(s) && !BCB[s])) return res.status(400).json({ error: 'pedido inválido' });
+  const s = String(req.query.s || ''), r = String(req.query.r || '1d'), b3 = s.startsWith('B3:') && B3CODES.has(s.slice(3));
+  if (!RANGES[r] || (!YAHOO.has(s) && !BCB[s] && s !== 'REAL' && !b3)) return res.status(400).json({ error: 'pedido inválido' });
   try {
     let out;
-    if (BCB[s]) {
+    if (s === 'REAL') {
+      // Juro real realizado: Selic do dia dividida pela inflação acumulada em 12 meses (IPCA), mês a mês.
+      const from = new Date(Date.now() - DAYS[r] * 864e5), [selic, ipca] = await Promise.all([bcbSeries(432, new Date(from.getTime() - 40 * 864e5)), bcbSeries(13522, from)]);
+      const pts = ipca.map(([t, i]) => { let sv = null; for (const [ts, v] of selic) { if (ts <= t + 31 * 864e5) sv = v; else break; } return sv == null ? null : [t, +(((1 + sv / 100) / (1 + i / 100) - 1) * 100).toFixed(2)]; })
+        .filter(Boolean).map(([t, v]) => [t, v, v, v, v, null]);
+      out = { s, r, prev: null, points: thin(pts), monthly: true };
+    } else if (b3) {
+      const code = s.slice(3);
+      if (r === '1d') {
+        // Pregão do dia, minuto a minuto, do contrato de referência (vencimento mais próximo com posições em aberto)
+        const q = await getJSON(`https://cotacao.b3.com.br/mds/api/v1/DerivativeQuotation/${code}`), today = new Date().toISOString().slice(0, 10);
+        const f = (q.Scty || []).filter(x => x.mkt?.cd === 'FUT' && x.asset?.AsstSummry?.mtrtyCode >= today).sort((a, b) => a.asset.AsstSummry.mtrtyCode.localeCompare(b.asset.AsstSummry.mtrtyCode));
+        const c = f.find(x => (x.asset.AsstSummry.opnCtrcts || 0) > 0) || f[0];
+        if (!c) throw new Error('sem contrato');
+        const h = await getJSON(`https://cotacao.b3.com.br/mds/api/v1/DailyFluctuationHistory/${c.symb}`), d = h.TradgFlr?.date;
+        const pts = (h.TradgFlr?.scty?.lstQtn || []).map(p => { const t = Date.parse(`${d}T${p.dtTm}-03:00`); return [t, p.closPric, p.closPric, p.closPric, p.closPric, null]; }).filter(p => isFinite(p[0]) && typeof p[4] === 'number');
+        out = { s, r, prev: c.SctyQtn?.prvsDayAdjstmntPric ?? null, contract: c.symb, points: thin(pts) };
+      } else {
+        // Fechamentos diários gravados pelo próprio site a partir de dez/2026
+        const hr = await fetch(BLOB_BASE + code + '.json?t=' + Math.floor(Date.now() / 3e5)), days = hr.ok ? ((await hr.json()).days || {}) : {};
+        const from = Date.now() - ({ '5d': 7, '1mo': 31, '6mo': 183, '1y': 366, '5y': 1830 }[r]) * 864e5;
+        const pts = Object.entries(days).map(([d, [v]]) => [Date.parse(d + 'T21:00:00Z'), v, v, v, v, null]).filter(p => p[0] >= from).sort((a, b) => a[0] - b[0]);
+        out = { s, r, prev: null, points: pts, building: Object.keys(days).sort()[0] || null };
+      }
+    } else if (BCB[s]) {
       const from = new Date(Date.now() - DAYS[r] * 864e5), start = ROLL.has(s) ? new Date(from.getTime() - 400 * 864e5) : from;
       const j = await getJSON(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${BCB[s]}/dados?formato=json&dataInicial=${br(start)}&dataFinal=${br(new Date())}`);
       let raw = j.map(d => { const [dd, mm, yy] = d.data.split('/'); return [Date.UTC(+yy, +mm - 1, +dd, 12), Number(String(d.valor).replace(',', '.'))]; }).filter(p => isFinite(p[1]) && p[0] <= Date.now());
@@ -57,7 +87,7 @@ module.exports = async (req, res) => {
       }
       out = { s, r, prev, session, last: m.regularMarketPrice ?? null, points: thin(pts), volume: pts.some(p => p[5]) };
     }
-    if (!out.points.length) throw new Error('sem dados');
+    if (!out.points.length && !out.building && !b3) throw new Error('sem dados');
     res.setHeader('Cache-Control', `s-maxage=${RANGES[r][2]}, stale-while-revalidate=${RANGES[r][2] * 4}`);
     res.status(200).json(out);
   } catch (e) {

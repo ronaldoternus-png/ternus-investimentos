@@ -435,6 +435,16 @@ html{scroll-snap-type:y proximity}
 /* ajustes dez/2026: botão de topo não cobre texto no celular; método mais curto */
 @media (max-width:900px){.to-top{display:none}.step{padding:1.5rem 0}.step::before{top:2.05rem}}
 @media (min-width:901px) and (min-height:600px){.method{height:380svh}.method-snaps i{height:70svh}}
+
+/* abertura com névoa em movimento (no lugar do vídeo) e barra fixa de contato no celular */
+.hero{overflow:hidden}
+.hero-media picture{display:block;width:100%;height:100%;animation:heroBreath 34s ease-in-out infinite alternate}
+@keyframes heroBreath{to{transform:scale(1.05) translate3d(-1%,-.5%,0)}}
+.hero-media::before,.hero-media::after{content:"";position:absolute;inset:-20% -30%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 40% 16% at 30% 64%,rgba(236,230,218,.22),transparent 70%),radial-gradient(ellipse 34% 13% at 74% 56%,rgba(236,230,218,.17),transparent 70%);filter:blur(22px);mix-blend-mode:screen;animation:mist 46s ease-in-out infinite alternate}
+.hero-media::after{background:radial-gradient(ellipse 46% 15% at 56% 72%,rgba(236,230,218,.18),transparent 70%),radial-gradient(ellipse 30% 11% at 14% 50%,rgba(236,230,218,.13),transparent 70%);animation-duration:62s;animation-direction:alternate-reverse}
+@keyframes mist{from{transform:translate3d(-7%,1.5%,0)}to{transform:translate3d(7%,-2%,0)}}
+.mbar{display:none}
+@media (max-width:760px){.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.6rem max(.75rem,env(safe-area-inset-left)) max(.6rem,env(safe-area-inset-bottom));background:rgba(18,25,21,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(210,187,143,.25);transform:translateY(110%);transition:transform .45s var(--ease)}.mbar.show{transform:none}.mbar a{display:flex;align-items:center;justify-content:center;height:3rem;font:500 .9rem/1 var(--sans);letter-spacing:.02em;border:1px solid rgba(210,187,143,.5);color:#f3ede2;text-decoration:none}.mbar .mb-wa{background:var(--gold);color:var(--night);border-color:var(--gold)}footer{padding-bottom:5rem}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","RealEstateAgent"],"name":"Ternus Investimentos","url":"https://www.ternusinvestimentos.com.br/","address":{"@type":"PostalAddress","streetAddress":"Av. Coronel João Fernandes, 439, sala 12","addressLocality":"Araranguá","addressRegion":"SC","postalCode":"88900-003","addressCountry":"BR"},"telephone":"+55 48 99600-0549","founder":{"@type":"Person","@id":"https://ronaldoternus.com.br/#ronaldo","name":"Ronaldo Ternus","url":"https://ronaldoternus.com.br/","sameAs":["https://www.linkedin.com/in/ronaldoternus/","https://www.instagram.com/ronaldoternus/"]},"parentOrganization":{"@type":"Organization","name":"Ternus Group","url":"https://ternusgroup.com.br/"}}</script>
 </head>
@@ -616,6 +626,7 @@ html{scroll-snap-type:y proximity}
 <div class="foot-bar"><span data-t="copy">© 2026 Ternus Investimentos · CRECI-SC 60435</span><span>Serra do Rio do Rastro, SC</span></div>
 </div>
 </footer>
+<div class="mbar"><a class="mb-wa" data-wa="" href="https://wa.me/5548996000549" rel="noopener" target="_blank">WhatsApp</a><a class="mb-tel" href="tel:+5548996000549"><span data-t="call">Ligar para Ronaldo</span></a></div>
 <button aria-label="Voltar ao topo" class="to-top" data-a="backTop" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="m6 10 6-6 6 6M12 4v16"></path></svg></button>
 <script>
 (() => {
@@ -900,5 +911,6 @@ else {
 }
 })();
 </script>
+<script>(function(){var b=document.querySelector('.mbar'),h=document.querySelector('.hero'),c=document.getElementById('contato');if(!b||!h||!c)return;function f(){var s=scrollY>h.offsetHeight*.8,r=c.getBoundingClientRect();if(r.top<innerHeight*.75&&r.bottom>0)s=false;b.classList.toggle('show',s)}addEventListener('scroll',f,{passive:true});f()})();</script>
 </body>
 </html>
